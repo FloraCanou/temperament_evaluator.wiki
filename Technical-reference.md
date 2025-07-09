@@ -20,14 +20,16 @@ Use this class to create a norm profile for the tuning space. Parameters:
 
 ## `te_optimizer`
 
-Optimizes tunings. Custom norm profile, constraints and destretch are supported. *It is recommended to use `te_temperament_measures.tune` instead since it has a more accessible interface.*
+Optimizes tunings. Custom norm profile, constraints and destretch are supported. *It is recommended to use `te_temperament_measures.tune` instead, which has a more accessible interface.*
 
 Requires `te_common`. 
 
-Use `wrapper_main` to optimize a temperament. Parameters: 
+### `te_optimizer.wrapper_main`
+
+Use this function to optimize a temperament. Parameters: 
 - `breeds`: *first positional*, *required*. The map of the temperament. 
 - `subgroup`: *optional*. Custom subgroup for the map. Default is prime harmonics. 
-- `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_common.Norm). 
+- `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_commonnorm). 
 - `inharmonic`: *optional*. For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
 - `constraint`: *optional*. Constrains this subgroup to pure. Default is empty. 
 - `destretch`: *optional*. Destretches this ratio to pure. Default is empty. 
@@ -41,14 +43,16 @@ Legacy single-file edition (doesn't require `te_common.py`). Support for subgrou
 
 ## `te_symbolic`
 
-Solves Euclidean tunings symbolically. *It is recommended to use `te_temperament_measures.tune` instead since it has a more accessible interface.*
+Solves Euclidean tunings symbolically. *It is recommended to use `te_temperament_measures.tune` instead, which has a more accessible interface.*
 
 Requires `te_common`. 
 
-Use `wrapper_symbolic` to solve for a Euclidean tuning of a temperament. Parameters: 
+### `te_symbolic.wrapper_symbolic`
+
+Use this function to solve for a Euclidean tuning of a temperament. Parameters: 
 - `breeds`: *first positional*, *required*. The map of the temperament. 
 - `subgroup`: *optional*. Custom subgroup for the map. Default is prime harmonics. 
-- `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_common.Norm). 
+- `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_commonnorm). 
 - `inharmonic`: *optional*. For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
 - `constraint`: *optional*. Constrains this subgroup to pure. Default is empty. 
 - `destretch`: *optional*. Destretches this ratio to pure. Default is empty. 
@@ -60,7 +64,17 @@ Analyses tunings and computes temperament measures from the temperament mapping 
 
 Requires `te_common`, `te_optimizer`, and optionally `te_symbolic`. 
 
-Use `Temperament` to construct a temperament object. Methods: 
+### `te_temperament_measures.Temperament`
+
+Use this class to construct a temperament object. 
+
+Parameters: 
+- `breeds`: *first positional*, *required*. Mapping of the temperament. 
+- `subgroup`: *optional*. Custom subgroup for the temperament. 
+- `saturate`: *optional*. Whether to saturate the mapping. Default is `True`. 
+- `normalize`: *optional*. Whether to normalize the mapping. Default is `True`. 
+
+Methods: 
 - `tune`: calls `wrapper_main`/`wrapper_symbolic` and shows the generator, tuning map, error map, tuning error, and tuning bias. Parameters: 
 	- `optimizer`: *optional*. Optimizer. `"main"`: calls the main solver. `"sym"`: calls the symbolic solver. Default is `"main"`. 
 	- `norm`: *optional*. Norm profile for the tuning space. See above. 
@@ -68,8 +82,8 @@ Use `Temperament` to construct a temperament object. Methods:
 	- `constraint`: *optional*. Constrains this subgroup to pure. Default is empty. 
 	- `destretch`: *optional*. Destretches this ratio to pure. Default is empty. 
 - `temperament_measures`: shows the complexity, error, and badness (simple and logflat). Parameters: 
-	- `ntype`: *optional*. Averaging normalizer. Has `"breed"` (default), `"smith"`, `"sintel"` and `"none"`. 
-	- `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_common.Norm). 
+	- `ntype`: *optional*. Averaging normalizer. Choose from `"breed"` (default), `"smith"`, `"sintel"` and `"none"`. 
+	- `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_commonnorm). 
 	- `inharmonic`: *optional*. For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
 	- `error_scale`: *optional*. Scales the error. Default is `1200` (cents).
 	- `badness_scale`: *optional*. Scales the badness. Default is `1` (octaves). 
@@ -86,16 +100,20 @@ Tools related to equal temperaments. Example usages:
 
 Requires `te_common`, `te_optimizer`, and `te_temperament_measures`. 
 
-Use `et_construct` to quickly construct temperaments from equal temperaments. Parameters: 
+### `te.equal.et_construct`
+
+Use this function to quickly construct temperaments from equal temperaments. Parameters: 
 - `et_list`: *first positional*, *required*. The equal temperament list. 
 - `subgroup`: *second positional*, *required*. The subgroup for the equal temperament list. 
 
-Use `et_sequence` to iterate through all GPVs. Parameters: 
+### `te.equal.et_sequence`
+
+Use this function to iterate through all GPVs. Parameters: 
 - `monzos`: *optional\**. Specifies the commas to be tempered out. Default is empty, implying **JI**. 
 - `subgroup`: *optional\**. Custom subgroup for the map. Default is prime harmonics. 
 	- \* At least one of the above must be specified, for the script to know the dimensionality. 
-- `ntype`: *optional*. Averaging normalizer. See above. 
-- `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_common.Norm). 
+- `ntype`: *optional*. Averaging normalizer. See [`te_temperament_measures.Temperament`](#te_temperament_measurestemperament]. 
+- `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_commonnorm). 
 - `inharmonic`: *optional*. For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
 - `cond`: *optional*. Supports `"error"`, `"badness"`, or `"logflat badness"`. Default is `"error"`. 
 - `pv`: *optional*. If set to `True`, only patent vals will be considered. Default is `False`. 
@@ -103,9 +121,9 @@ Use `et_sequence` to iterate through all GPVs. Parameters:
 - `threshold`: *optional*. Temperaments failing this will not be shown. Default is `20`. 
 - `search_range`: *optional*. Specifies the upper bound where to stop searching. Default is `1200`. 
 
-**Important: a single monzo should be entered as a vector. A monzo list should be entered as an array of column vectors.** 
+**Note: a single monzo should be entered as a vector. A monzo list should be entered as an array of column vectors.** 
 
-## `te_lattice.py`
+## `te_lattice`
 
 Not fully functional yet. Currently able to find the complexity spectrum from the temperament map. 
 
@@ -113,6 +131,16 @@ Support for subgroup temperaments is limited.
 
 Requires `te_common` and `te_temperament_measures`. 
 
-Use `TemperamentLattice` to construct a temperament object. Methods: 
+### `te_lattice.TemperamentLattice`
+
+Use this class to construct a temperament object. 
+
+Parameters: 
+- `breeds`: *first positional*, *required*. Mapping of the temperament. 
+- `subgroup`: *optional*. Custom subgroup for the temperament. 
+- `saturate`: *optional*. Whether to saturate the mapping. Default is `True`. 
+- `normalize`: *optional*. Whether to normalize the mapping. Default is `True`. 
+
+Methods: 
 - `find_temperamental_norm`: shows the temperamental complexity of an interval. 
-- `find_complexity_spectrum`: shows the complexity spectrum of a temperament
+- `find_complexity_spectrum`: shows the complexity spectrum of a temperament. 
