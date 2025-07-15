@@ -76,8 +76,10 @@ Parameters:
 
 Methods: 
 - `tune`: calls `wrapper_main`/`wrapper_symbolic` and shows the generator, tuning map, error map, tuning error, and tuning bias. Parameters: 
-	- `optimizer`: *optional*. Optimizer. `"main"`: calls the main solver. `"sym"`: calls the symbolic solver. Default is `"main"`. 
-	- `norm`: *optional*. Norm profile for the tuning space. See above. 
+	- `optimizer`: *optional*. Selects the optimizer. Choose from `"main"` and `"sym"`. Default is `"main"`. 
+		- `"main"`: calls the main solver. 
+		- `"sym"`: calls the symbolic solver, if the conditions are met. 
+	- `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_commonnorm). 
 	- `inharmonic`: *optional*. For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
 	- `constraint`: *optional*. Constrains this subgroup to pure. Default is empty. 
 	- `destretch`: *optional*. Destretches this ratio to pure. Default is empty. 
@@ -112,7 +114,7 @@ Use this function to iterate through all GPVs. Parameters:
 - `monzos`: *optional\**. Specifies the commas to be tempered out. Default is empty, implying **JI**. 
 - `subgroup`: *optional\**. Custom subgroup for the map. Default is prime harmonics. 
 	- \* At least one of the above must be specified, for the script to know the dimensionality. 
-- `ntype`: *optional*. Averaging normalizer. See [`te_temperament_measures.Temperament`](#te_temperament_measurestemperament]. 
+- `ntype`: *optional*. Averaging normalizer. See [`te_temperament_measures.Temperament`](#te_temperament_measurestemperament). 
 - `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_commonnorm). 
 - `inharmonic`: *optional*. For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
 - `cond`: *optional*. Supports `"error"`, `"badness"`, or `"logflat badness"`. Default is `"error"`. 
