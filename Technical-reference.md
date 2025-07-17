@@ -76,13 +76,18 @@ Parameters:
 
 Methods: 
 - `tune`: calls `wrapper_main`/`wrapper_symbolic` and shows the generator, tuning map, error map, tuning error, and tuning bias. Parameters: 
-	- `optimizer`: *optional*. Selects the optimizer. Choose from `"main"` and `"sym"`. Default is `"main"`. 
+	- `optimizer`: *optional*. Selects the optimizer. Choose from `"main"` (default) and `"sym"`. 
 		- `"main"`: calls the main solver. 
-		- `"sym"`: calls the symbolic solver, if the conditions are met. 
+		- `"sym"`: calls the symbolic solver, if the conditions are met; otherwise calls the main solver. 
 	- `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_commonnorm). 
 	- `inharmonic`: *optional*. For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
 	- `constraint`: *optional*. Constrains this subgroup to pure. Default is empty. 
 	- `destretch`: *optional*. Destretches this ratio to pure. Default is empty. 
+	- `ftype`: *optional*. Tunes the temperament in a renormalized form. Choose from `"flip"`, `"shift"`, `"reduce"`, and `"none"`. Default is empty. 
+		- `"flip"`: flips negative generators. 
+		- `"shift"`: flips negative generators if they're (-1)-sheared; equave-reduces negative generators otherwise. 
+		- `"reduce"`: flips negative generators if they're (-1)-sheared; equave-reduces all generators. 
+		- `"none"`: does nothing. A message will still be displayed. 
 - `temperament_measures`: shows the complexity, error, and badness (simple and logflat). Parameters: 
 	- `ntype`: *optional*. Averaging normalizer. Choose from `"breed"` (default), `"smith"`, `"sintel"` and `"none"`. 
 	- `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_commonnorm). 
