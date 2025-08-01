@@ -2,16 +2,34 @@
 
 Common functions. Required by virtually all subsequent modules. 
 
+### `te_common.Ratio`
+
+Use this class to create a ratio in fraction notation. Parameters: 
+* `num`: the numerator. 
+* `den`: the denominator. 
+
+Methods: 
+* `value`: returns the value of the ratio as a float.
+* `oct_count`: returns the number of full octaves the ratio has.
+* `eq_count`: enter a ratio for the equave, returns the number of full equaves the ratio has. Parameters: 
+    * `eq`: *required*. The equave. 
+* `oct_reduce`: returns the octave-reduced ratio.
+* `eq_reduce`: enter a ratio for the equave, returns the equave-reduced ratio. Parameters: 
+    * `eq`: *required*. The equave. 
+* `oct_complement`: returns the octave-complement ratio.
+* `eq_complement`: enter a ratio for the equave, returns the equave-complement ratio. Parameters: 
+    * `eq`: *required*. The equave. 
+
 ### `te_common.Subgroup`
 
 Use this class to create a just intonation subgroup. Parameters: 
-- `ratios`: list of ratios, fractional notation supported. 
-- `monzos`: matrix of monzos, alternative way to initialize it. 
+* `ratios`: list of ratios, fractional notation supported. 
+* `monzos`: matrix of monzos, alternative way to initialize it. 
 
 ### `te_common.Norm`
 
 Use this class to create a norm profile for the tuning space. Parameters: 
-- `wtype`: Weight method. Choose from `"tenney"` (default), `"equilateral"`, and `"wilson"`/`"benedetti"`. 
+* `wtype`: Weight method. Choose from `"tenney"` (default), `"equilateral"`, and `"wilson"`/`"benedetti"`. 
 * `wamount`: Weight scaling factor. Default is `1`. 
 * `skew`: Skew. This is Mike Battaglia's *k*. Default is `0`, meaning no skew. For **Weil**, use `1`. 
 * `order`: Order. Default is `2`, meaning **Euclidean**. For **XOP tuning**, use `np.inf`. 
@@ -149,5 +167,14 @@ Parameters:
 - `normalize`: *optional*. Whether to normalize the mapping. Default is `True`. 
 
 Methods: 
-- `find_temperamental_norm`: shows the temperamental complexity of an interval. 
-- `find_complexity_spectrum`: shows the complexity spectrum of a temperament. 
+- `temperamental_norm`: shows the temperamental complexity of an interval. 
+- `temperamental_complexity_spectrum`: shows the complexity spectrum of a temperament. 
+
+### `te_lattice.diamond_monzos_gen`
+
+Use this function to generate a monzo list for a tonality diamond. Parameters: 
+* `limit`: *first positional*, *required*. The limit of the tonality diamond. 
+* `eq`: *optional*. The equave. Default is empty. 
+* `excl`: *optional*. A list of harmonics to be excluded. Default is an empty list. 
+* `comp`: *optional*. If set to `True`, equave complements will be included. Default is `True`. 
+* `sort`: *optional*. Only `size` for now, which sorts the result by interval size. Default is empty. 
