@@ -26,6 +26,17 @@ Use this class to create a just intonation subgroup. Parameters:
 * `ratios`: list of ratios, fractional notation supported. 
 * `monzos`: matrix of monzos, alternative way to initialize it. 
 
+Methods: 
+* `basis_matrix_to`: returns the basis matrix with respect to another subgroup. 
+* `ratios`: returns a list of ratio objects or floats. Parameters: 
+    * `evaluate`: if set to `True`, returns floats; otherwise returns ratio objects. 
+* `just_tuning_map`: returns the just tuning map. Parameters: 
+    * `scalar`: scales the map. Default is `1`, so the map is in octaves. 
+* `is_prime`: returns whether the subgroup has a basis of only primes. 
+* `is_prime_power`: returns whether the subgroup has a basis of only primes and/or their powers. 
+* `minimal_prime_subgroup`: returns the smallest prime subgroup that contains this subgroup. 
+* `index`: returns what fraction the subgroup is to its minimal prime subgroup. **1**: it's a prime subgroup. **inf**: it's a degenerate subgroup. 
+
 ### `te_common.Norm`
 
 Use this class to create a norm profile for the tuning space. Parameters: 
@@ -177,4 +188,4 @@ Use this function to generate a monzo list for a tonality diamond. Parameters:
 * `eq`: *optional*. The equave. Default is empty. 
 * `excl`: *optional*. A list of harmonics to be excluded. Default is an empty list. 
 * `comp`: *optional*. If set to `True`, equave complements will be included. Default is `True`. 
-* `sort`: *optional*. Only `size` for now, which sorts the result by interval size. Default is empty. 
+* `sort`: *optional*. Only `"size"` for now, which sorts the result by interval size. Default is empty. 
