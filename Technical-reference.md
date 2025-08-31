@@ -136,13 +136,19 @@ Tools related to equal temperaments. Example usages:
 
 Requires `te_common`, `te_optimizer`, and `te_temperament_measures`. 
 
-### `te.equal.et_construct`
+### `te_equal.et_construct`
 
 Use this function to quickly construct temperaments from equal temperaments. Parameters: 
 - `et_list`: *first positional*, *required*. The equal temperament list. 
 - `subgroup`: *second positional*, *required*. The subgroup for the equal temperament list. 
 
-### `te.equal.et_sequence`
+### `te_equal.comma_construct`
+
+Use this function to quickly construct temperaments from commas. Parameters: 
+- `monzos`: *first positional*, *required*. The monzo matrix representing the commas. 
+- `subgroup`: *optional*. The subgroup for the commas. Default is prime harmonics. 
+
+### `te_equal.et_sequence`
 
 Use this function to iterate through all GPVs. Parameters: 
 - `monzos`: *optional\**. Specifies the commas to be tempered out. Default is empty, implying **JI**. 
@@ -158,6 +164,13 @@ Use this function to iterate through all GPVs. Parameters:
 - `search_range`: *optional*. Specifies the upper bound where to stop searching. Default is `1200`. 
 
 **Note: a single monzo should be entered as a vector. A monzo list should be entered as an array of column vectors.** 
+
+### `te_equal.is_monotonic`
+
+Use this function to test whether a breed is monotonic with respect to a set of intervals. Parameters: 
+* `breed`: *first positonal*, *required*. The breed. 
+* `monzos`: *second positional*, *required*. The monzo matrix representing the intervals. 
+* `show`: *optional*. Displays the number of steps the intervals are mapped to. Default is `False`. 
 
 ## `te_lattice`
 
