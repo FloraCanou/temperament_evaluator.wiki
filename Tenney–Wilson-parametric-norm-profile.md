@@ -21,7 +21,7 @@ The common norms can be specified as follows.
 
 Note the extra 1/2 factor in this definition of the Wilson norm. This fixes the weight of prime 2 to unity and is necessary for this unified definition. 
 
-## Interpolation and Extrapolation
+## Extrapolation and interpolation
 
 Ceteris paribus, mode 2 provides a mellower weight curve than mode 1, mode 3 provides an even mellower weight curve than mode 2, and so on. The only exception is the norms of prime 3, which actually get higher with higher modes, as is the case with Tenney (mode 1) to Wilson (mode 0). 
 
