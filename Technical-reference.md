@@ -138,6 +138,37 @@ Tools related to equal temperaments. Example usages:
 
 Requires `te_common`, `te_optimizer`, and `te_temperament_measures`. 
 
+### `te_equal.is_gpv`
+
+Use this function to test whether a breed is a generalized patent val (GPV). Parameters: 
+* `breed`: *first positonal*, *required*. The breed. 
+* `subgroup`: *optional*. The subgroup for the breed. 
+
+### `te_equal.is_pv`
+
+Use this function to test whether a breed is a patent val (PV). Parameters: 
+* `breed`: *first positonal*, *required*. The breed. 
+* `subgroup`: *optional*. The subgroup for the breed. 
+
+### `te_equal.gpv_roll_recursive`
+
+Use this function to find the *n*-th next GPV for a GPV. Parameters: 
+* `breed`: *first positonal*, *required*. The breed that's supposedly a GPV. 
+* `subgroup`: *optional*. The subgroup for the breed. 
+* `n`: *optional*. The offset in the set of all GPVs. Default is `1`. 
+
+### `te_equal.breed2warts`
+
+Use this function to convert a breed to a wart notation. Parameters: 
+* `breed`: *first positonal*, *required*. The breed. 
+* `subgroup`: *optional*. The subgroup for the breed. 
+
+### `te_equal.warts2breed`
+
+Use this function to convert a wart notation to a breed. Parameters: 
+* `warts`: *first positonal*, *required*. The wart notation string. 
+* `subgroup`: *second postional*, *required*. The subgroup for the wart notation. 
+
 ### `te_equal.et_construct`
 
 Use this function to quickly construct temperaments from equal temperaments. Parameters: 
