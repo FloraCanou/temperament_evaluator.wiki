@@ -39,10 +39,12 @@ Methods:
 
 ### `te_common.Norm`
 
-Use this class to create a norm profile for the tuning space. Parameters: 
-* `wtype`: Weight method. Choose from `"tenney"` (default), `"equilateral"`, and `"wilson"`/`"benedetti"`. 
-* `wamount`: Weight scaling factor. Default is `1`. 
-* `skew`: Skew. This is Mike Battaglia's *k*. Default is `0`, meaning no skew. For **Weil**, use `1`. 
+Use this class to create a norm profile for the tuning space. See [this article](https://github.com/FloraCanou/temperament_evaluator/wiki/Tenney%E2%80%93Wilson-parametric-norm-profile) for how it works. Parameters: 
+* `wtype`: Presets for the weight. Overrides `wmode` and `wstrength`. Choose from `"tenney"`, `"equilateral"`, and `"wilson"`/`"benedetti"`. Default is empty. 
+* `wmode`: Mode of the weight. Default is `1`. 
+* `wstrength`: Strength of the weight. Default is `1`. 
+* `wamount`: Alias for `wstrength`. **Deprecated since v1.13.0**. 
+* `skew`: Skew, Mike Battaglia's *k*. Default is `0`, meaning no skew. For **Weil**, use `1`. 
 * `order`: Order. Default is `2`, meaning **Euclidean**. For **XOP tuning**, use `np.inf`. 
 
 **Note: Skew only works with Euclidean norms as of now.**
