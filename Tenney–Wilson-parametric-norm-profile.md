@@ -1,5 +1,3 @@
-**This feature is to be added in v1.13.0.** 
-
 The **Tenney–Wilson parametric norm** is a unified norm that uses a parameter, called *mode*, to extrapolate and interpolate the Tenney and Wilson norms. For a prime harmonic *q*, its interval norm is defined as 
 
 $$ \left\lVert q \right\rVert = \left( \frac{1}{2} f^\left[ m\right] (q) \right)^s $$
@@ -17,7 +15,7 @@ Generally speaking, the mode *m* determines how fast the weight curve rolls off,
 The common norms can be specified as follows. 
 * The **Wilson norm** corresponds to the 0th mode with a unit strength: m = 0, s = 1, so that ‖*q*‖ = *q*/2. 
 * The **Tenney norm** corresponds to the 1st mode with a unit strength: m = 1, s = 1, so that ‖*q*‖ = log2(*q*). 
-* The **Equilateral norm** corresponds to any mode with zero strengths: s = 0, so that ‖*q*‖ = 1. 
+* The **equilateral norm** corresponds to any mode with zero strengths: s = 0, so that ‖*q*‖ = 1. 
 
 Note the extra 1/2 factor in this definition of the Wilson norm. This fixes the weight of prime 2 to unity and is necessary for this unified definition. 
 
