@@ -49,6 +49,12 @@ Use this class to create a norm profile for the tuning space. See [this article]
 
 **Note: Skew only works with Euclidean norms as of now.**
 
+### `te_common.breeds2mp`
+
+Use this function to convert an array of breeds in a subgroup to the corresponding array of breeds in the minimal prime subgroup. Parameters: 
+* `breeds`: *first positional*, *required*. Mapping of the temperament. 
+* `subgroup`: *second positional*, *required*. Subgroup of the temperament. 
+
 ## `te_optimizer`
 
 Optimizes tunings. Custom norm profile, constraints and destretch are supported. *It is recommended to use `te_temperament_measures.tune` instead, which has a more accessible interface.*
@@ -58,8 +64,8 @@ Requires `te_common`.
 ### `te_optimizer.wrapper_main`
 
 Use this function to optimize a temperament. Parameters: 
-* `breeds`: *first positional*, *required*. The map of the temperament. 
-* `subgroup`: *optional*. Custom subgroup for the map. Default is prime harmonics. 
+* `breeds`: *first positional*, *required*. Mapping of the temperament. 
+* `subgroup`: *optional*. Custom subgroup of the temperament. Default is prime harmonics. 
 * `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_commonnorm). 
 * `inharmonic`: *optional*. For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
 * `constraint`: *optional*. Constrains this subgroup to pure. Default is empty. 
@@ -81,8 +87,8 @@ Requires `te_common`.
 ### `te_symbolic.wrapper_symbolic`
 
 Use this function to solve for a Euclidean tuning of a temperament. Parameters: 
-* `breeds`: *first positional*, *required*. The map of the temperament. 
-* `subgroup`: *optional*. Custom subgroup for the map. Default is prime harmonics. 
+* `breeds`: *first positional*, *required*. Mapping of the temperament. 
+* `subgroup`: *optional*. Custom subgroup of the temperament. Default is prime harmonics. 
 * `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_commonnorm). 
 * `inharmonic`: *optional*. For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
 * `constraint`: *optional*. Constrains this subgroup to pure. Default is empty. 
@@ -101,15 +107,15 @@ Use this class to construct a temperament object.
 
 Parameters: 
 * `breeds`: *first positional*, *required*. Mapping of the temperament. 
-* `subgroup`: *optional*. Custom subgroup for the temperament. 
+* `subgroup`: *optional*. Custom subgroup of the temperament. 
 * `saturate`: *optional*. Whether to saturate the mapping. Default is `True`. 
 * `normalize`: *optional*. Whether to normalize the mapping. Default is `True`. 
 
 Methods: 
 * `tune`: calls `wrapper_main`/`wrapper_symbolic` and shows the generator, tuning map, error map, tuning error, and tuning bias. Parameters: 
     * `optimizer`: *optional*. Selects the optimizer. Choose from `"main"` (default) and `"sym"`. 
-        * `"main"`: calls the main solver. 
-        *- `"sym"`: calls the symbolic solver, if the conditions are met; otherwise calls the main solver. 
+        * `"main"`: calls the main optimizer. 
+        *- `"sym"`: calls the symbolic solver, if the conditions are met; otherwise calls the main optimizer. 
     * `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_commonnorm). 
     * `inharmonic`: *optional*. For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
     * `constraint`: *optional*. Constrains this subgroup to pure. Default is empty. 
@@ -184,8 +190,8 @@ Use this function to quickly construct temperaments from commas. Parameters:
 ### `te_equal.et_sequence`
 
 Use this function to iterate through all GPVs. Parameters: 
-* `monzos`: *optional\**. Specifies the commas to be tempered out. Default is empty, implying **JI**. 
-* `subgroup`: *optional\**. Custom subgroup for the map. Default is prime harmonics. 
+* `monzos`: *optional\**. The commas to be tempered out. Default is empty, implying **JI**. 
+* `subgroup`: *optional\**. Custom subgroup for the mapping. Default is prime harmonics. 
     * \* At least one of the above must be specified, for the script to know the dimensionality. 
 * `ntype`: *optional*. Averaging normalizer. See [`te_temperament_measures.Temperament`](#te_temperament_measurestemperament). 
 * `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_commonnorm). 
@@ -219,7 +225,7 @@ Use this class to construct a temperament object.
 
 Parameters: 
 * `breeds`: *first positional*, *required*. Mapping of the temperament. 
-* `subgroup`: *optional*. Custom subgroup for the temperament. 
+* `subgroup`: *optional*. Custom subgroup of the temperament. 
 * `saturate`: *optional*. Whether to saturate the mapping. Default is `True`. 
 * `normalize`: *optional*. Whether to normalize the mapping. Default is `True`. 
 
