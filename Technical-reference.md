@@ -120,19 +120,21 @@ Methods:
     * `inharmonic`: *optional*. For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
     * `constraint`: *optional*. Constrains this subgroup to pure. Default is empty. 
     * `destretch`: *optional*. Destretches this ratio to pure. Default is empty. 
-    * `ftype`: *optional*. Tunes the temperament in a renormalized form. Choose from `"flip"`, `"shift"`, `"reduce"`, and `"none"`. Default is empty. **Note**: for polyploid temperaments, the shear defined here is generally not the same as in standard ploidacot, but the behavior is largely desired. The terminology will be fixed in subsequent releases. 
-        * `"flip"`: flips negative generators. 
-        * `"shift"`: flips negative generators if they're (-1)-sheared; equave-reduces negative generators otherwise. 
-        * `"reduce"`: flips negative generators if they're (-1)-sheared; equave-reduces all generators. 
+    * `ftype`: *optional*. Tunes the temperament in a renormalized form. Choose from `"none"`, `"flip"`, `"shift"`, `"reduce"`, `"flip-reduce"`, and `"shift-reduce"`. Default is empty. 
         * `"none"`: does nothing. A message will still be displayed. 
+        * `"flip"`: flips negative generators. 
+        * `"shift"`: shifts negative generators, but flips negative generators if they're (*c* - *p*)-sheared, where *c* is the cot and *p* is the ploid. 
+        * `"reduce"`: equave-reduces all generators. 
+        * `"flip-reduce"`: flips negative generators; then equave-reduces all generators. 
+        * `"shift-reduce"`: shifts negative generators, but flips negative generators if they're (*c* - *p*)-sheared, where *c* is the cot and *p* is the ploid; then equave-reduces all generators. 
 * `temperament_measures`: shows the complexity, error, and badness (simple and logflat). Parameters: 
     * `ntype`: *optional*. Averaging normalizer. Choose from `"breed"` (default), `"smith"`, `"sintel"` and `"none"`. 
     * `norm`: *optional*. Norm profile for the tuning space. See [`te_common.Norm`](#te_commonnorm). 
     * `inharmonic`: *optional*. For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
     * `error_scale`: *optional*. Scales the error. Default is `1200` (cents).
     * `badness_scale`: *optional*. Scales the badness. Default is `1` (octaves). 
-* `wedgie`: returns and shows the wedgie of the temperament. 
-* `comma_basis`: returns and shows the comma basis of the temperament. 
+* `wedgie`: returns and shows the wedgie for the temperament. 
+* `comma_basis`: returns and shows the comma basis for the temperament. 
 
 **Note: a single monzo should be entered as a vector. A monzo list should be entered as an array of column vectors.** 
 
