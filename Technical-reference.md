@@ -17,11 +17,11 @@ Ratio in fraction notation.
 
 ### Methods
 
-* Ratio.value
-* Ratio.oct_count
-* Ratio.eq_count
-* Ratio.oct_reduce
-* Ratio.eq_reduce
+* [Ratio.value](#ratiovalue)
+* [Ratio.oct_count](#ratiooct_count)
+* [Ratio.eq_count](#ratioeq_count)
+* [Ratio.oct_reduce](#ratiooct_reduce)
+* [Ratio.eq_reduce](#ratioeq_reduce)
 
 ### Ratio.value
 
@@ -92,16 +92,20 @@ Subgroup profile of just intonation.
     * List of ratios, fractional notation supported. 
 * `monzos`
     * Matrix of monzos, alternative way to initialize it. 
+* `saturate`
+    * Whether to saturate the subgroup. Default is `False`. 
+* `normalize`
+    * Whether to normalize the subgroup. Default is `True`. 
 
 ### Methods
 
-* Subgroup.basis_matrix_to
-* Subgroup.ratios
-* Subgroup.just_tuning_map
-* Subgroup.is_prime
-* Subgroup.is_prime_power
-* Subgroup.minimal_prime_subgroup
-* Subgroup.index
+* [Subgroup.basis_matrix_to](#subgroupbasis_matrix_to)
+* [Subgroup.ratios](#subgroupratios)
+* [Subgroup.just_tuning_map](#subgroupjust_tuning_map)
+* [Subgroup.is_prime](#subgroupis_prime)
+* [Subgroup.is_prime_power](#subgroupis_prime_power)
+* [Subgroup.minimal_prime_subgroup](#subgroupminimal_prime_subgroup)
+* [Subgroup.index](#subgroupindex)
 
 ### Subgroup.basis_matrix_to
 
@@ -183,7 +187,8 @@ Tenney–Wilson parametric norm profile for the tuning space. See [Tenney–Wils
 * `order`
     * Order. Default is `2`, meaning **Euclidean**. For **XOP tuning**, use `np.inf`. 
 
-**Note: Skew only works with Euclidean norms as of now.**
+> [!NOTE]
+> Skew only works with Euclidean norms as of now.
 
 ## te_common.breeds2mp
 
@@ -204,7 +209,7 @@ Optimizes tunings. Custom norm profile, constraints and destretch are supported.
 
 Requires `te_common`. 
 
-## te_optimizer.wrapper_main
+## wrapper_main
 
 `wrapper_main (breeds, subgroup = None, norm = Norm (), inharmonic = False, constraint = None, destretch = None, show = True)`
 
@@ -227,8 +232,6 @@ Returns and displays the optimal generator tuning map, tuning map, and error map
 * `show`
     * Displays the result. Default is `True`. 
 
-**Note: a single monzo should be entered as a vector. A monzo list should be entered as an array of column vectors.** 
-
 # te_optimizer_legacy
 
 Legacy single-file edition (doesn't require `te_common.py`). Support for subgroup tuning is limited. 
@@ -239,9 +242,11 @@ Solves Euclidean tunings symbolically. *It is recommended to use `te_temperament
 
 Requires `te_common`. 
 
-## te_symbolic.wrapper_symbolic
+## wrapper_symbolic
 
-Returns and displays the optimal generator tuning map, tuning map, and error map for a temperament. Also displays the correponding projection maps. 
+`wrapper_sym (breeds, subgroup = None, norm = Norm (), inharmonic = False, constraint = None, destretch = None, show = True)`
+
+Returns and displays the optimal generator tuning map, tuning map, and error map for a temperament. Also displays the corresponding projection maps. 
 
 #### Parameters
 
@@ -285,10 +290,10 @@ Regular temperament profile.
 
 ### Methods
 
-* Temperament.tune
-* Temperament.temperament_measures
-* Temperament.wedgie
-* Temperament.comma_basis
+* [Temperament.tune](#temperamenttune)
+* [Temperament.temperament_measures](#temperamenttemperament_measures)
+* [Temperament.wedgie](#temperamentwedgie)
+* [Temperament.comma_basis](#temperamentcomma_basis)
 
 ### Temperament.tune
 
@@ -349,8 +354,6 @@ Returns and shows the wedgie for the temperament.
 `Temperament.comma_basis (show = True)`
 
 Returns and shows a comma basis for the temperament. 
-
-**Note: a single monzo should be entered as a vector. A monzo list should be entered as an array of column vectors.** 
 
 # te_equal
 
@@ -481,7 +484,8 @@ Finds the optimal GPV sequence for a temperament from its comma list.
 * `search_range`
     * Specifies the upper bound where to stop searching. Default is `1200`. 
 
-**Note: a single monzo should be entered as a vector. A monzo list should be entered as an array of column vectors.** 
+> [!NOTE]
+> A single monzo should be entered as a vector. A monzo list should be entered as an array of column vectors. 
 
 ## is_monotonic
 
@@ -524,8 +528,8 @@ Specialized regular temperament profile.
 
 ### Methods
 
-* TemperamentLattice.temperamental_norm
-* TemperamentLattice.temperamental_complexity_spectrum
+* [TemperamentLattice.temperamental_norm](#temperamentlatticetemperamental_norm)
+* [TemperamentLattice.temperamental_complexity_spectrum](#temperamentlatticetemperamental_complexity_spectrum)
 
 ### TemperamentLattice.temperamental_norm
 
