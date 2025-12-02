@@ -17,11 +17,35 @@ Ratio in fraction notation.
 
 ### Methods
 
+* [Ratio.from_string](#ratiofrom_string)
+* [Ratio.from_tuple](#ratiofrom_tuple)
 * [Ratio.value](#ratiovalue)
 * [Ratio.oct_count](#ratiooct_count)
 * [Ratio.eq_count](#ratioeq_count)
 * [Ratio.oct_reduce](#ratiooct_reduce)
 * [Ratio.eq_reduce](#ratioeq_reduce)
+
+### Ratio.from_string
+
+`Ratio.from_string (s)`
+
+Creates a ratio from a string.
+
+#### Parameters
+
+* `s`
+    * String representation of the ratio. 
+
+### Ratio.from_tuple
+
+`Ratio.from_string (t)`
+
+Creates a ratio from a list/tuple.
+
+#### Parameters
+
+* `t`
+    * List/tuple representation of the ratio. 
 
 ### Ratio.value
 
@@ -190,7 +214,7 @@ Tenney–Wilson parametric norm profile for the tuning space. See [Tenney–Wils
 > [!NOTE]
 > Skew only works with Euclidean norms as of now.
 
-## te_common.breeds2mp
+## breeds2mp
 
 `breeds2mp (breeds, subgroup)`
 
@@ -203,7 +227,7 @@ Converts an array of breeds in a subgroup to the corresponding array of breeds i
 * `subgroup`
     * Subgroup of the temperament. 
 
-# `te_optimizer`
+# te_optimizer
 
 Optimizes tunings. Custom norm profile, constraints and destretch are supported. *It is recommended to use `te_temperament_measures.tune` instead, which has a more accessible interface.*
 
