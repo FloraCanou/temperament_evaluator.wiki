@@ -492,7 +492,7 @@ Finds the optimal GPV sequence for a temperament from its comma list.
     * Custom subgroup for the mapping. Default is prime harmonics. 
     * \* At least one of the above must be specified, for the script to know the dimensionality. 
 * `ntype`
-    * Averaging normalizer. See [`te_temperament_measures.Temperament`](#te_temperament_measurestemperament). 
+    * Averaging normalizer. See [`Temperament.temperament_measures`](#temperamenttemperament_measures). 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
