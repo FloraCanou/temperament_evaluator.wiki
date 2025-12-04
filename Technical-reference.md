@@ -38,7 +38,7 @@ Creates a ratio from a string.
 
 ### Ratio.from_tuple
 
-`Ratio.from_string (t)`
+`Ratio.from_tuple (t)`
 
 Creates a ratio from a list/tuple.
 
