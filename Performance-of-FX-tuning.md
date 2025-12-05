@@ -30,12 +30,13 @@ Below is a simple implementation of FX and Frobenius for performance test.
 import numpy as np
 from scipy import linalg
 
-def fx (breeds, subgroup):
-    cols = [next (j for j, bj in enumerate (breeds[i]) if bj != 0) for i in range (breeds.shape[0])]
-    return np.log2 (subgroup)[cols] @ linalg.inv (breeds[:, cols])
+def fx (breeds, subgroup_basis):
+    cols = [next (j for j, bj in enumerate (breeds[i]) if bj != 0) 
+        for i in range (breeds.shape[0])]
+    return np.log2 (subgroup_basis)[cols] @ linalg.inv (breeds[:, cols])
 
-def frob (breeds, subgroup):
-    return np.log2 (subgroup) @ linalg.pinv (breeds)
+def frob (breeds, subgroup_basis):
+    return np.log2 (subgroup_basis) @ linalg.pinv (breeds)
 ```
 
 |                      | FX tuning (μs) | Frob. tuning (μs) |
