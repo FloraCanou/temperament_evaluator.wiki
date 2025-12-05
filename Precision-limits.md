@@ -17,7 +17,7 @@ Make sure to double check the figures if you're documenting them on the [Xenharm
 | Father, 5-limit CTE     | 1937.468 685 902   | 1937.468 684 899 | ~ 1.003             |
 | Blackwood, 5-limit CTE  | 2786.313 713 846   | 2786.313 713 865 | ~  .019             |
 | Blackwood, 7-limit CTE  | 2786.313 713 870   | 2786.313 713 865 | ~  .005             |
-| Meantone, 5-limit CTE   | 1896.214 316 443   | 1897.214 316 442 | ~  .001             |
+| Meantone, 5-limit CTE   | 1897.214 316 443   | 1897.214 316 442 | ~  .001             |
 | Meantone, 7-limit CTE   | 1896.952 137 737   | 1896.952 137 737 | <  .001             |
 | Monzismic, 5-limit CTE  |  950.981 426 689   |  950.981 427 103 | ~  .414             |
 | Monzismic, 7-limit CTE  |  950.979 164 771   |  950.979 164 860 | ~  .089             |
