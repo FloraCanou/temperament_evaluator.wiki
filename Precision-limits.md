@@ -12,16 +12,24 @@ For most of such tunings, it is safe to assume a tolerance of a fraction of a mi
 
 Make sure to double check the figures if you're documenting them on the [Xenharmonic Wiki](https://en.xen.wiki/w/Main_Page), for example, even though the accuracy is more than enough for any sane musical purposes. 
 
-| Tuning                  | Computed value (¢) | True value (¢)   | Unsigned error (¢) |
-| ----------------------- | ------------------ | ---------------- | ------------------ |
-| Father, 5-limit CTE     | 1937.468685902     | 1937.468684899   | ~ 1.0e-6           |
-| Father, 5-limit CEE     | 1957.820644501     | 1957.820643500   | ~ 1.0e-6           |
-| Father, 5-limit CBE     | 1931.530934208     | 1931.530929309   | ~ 4.9e-6           |
-| Blackwood, 7-limit CTE  | 2786.313713870     | 2786.313713865   | ~ 5e-9             |
-| Meantone, 7-limit CTE   | 1896.952137737     | 1896.952137737   | < 1e-9             |
-| Meantone, 7-limit CWE   | 1896.656198703     | 1896.656198703   | < 1e-9             |
-| Meantone, 7-limit CEE   | 1896.884349733     | 1896.884349752   | ~ 1.9e-8           |
-| Meantone, 7-limit CBE   | 1897.014734962     | 1897.014734962   | < 1e-9             |
-| Meantone, 7-limit CTOP  | 1897.645846133     | 1897.645846857   | ~ 7.2e-7           |
-| Meantone, 7-limit CTC   | 1896.882590845     | 1896.882590647   | ~ 2.0e-7           |
-| BPS, 3.5.7-subgroup CTE |  441.143147022     |  441.143147023   | ~ 1e-9             |
+| Tuning                  | Computed value (¢) | True value (¢)   | Unsigned error (μ¢) |
+| ----------------------- | ------------------ | ---------------- | ------------------- |
+| Father, 5-limit CTE     | 1937.468 685 902   | 1937.468 684 899 | ~ 1.003             |
+| Father, 5-limit CEE     | 1957.820 644 501   | 1957.820 643 500 | ~ 1.001             |
+| Father, 5-limit CBE     | 1931.530 934 208   | 1931.530 929 309 | ~ 4.899             |
+| Blackwood, 7-limit CTE  | 2786.313 713 870   | 2786.313 713 865 | ~  .005             |
+| Meantone, 7-limit CTE   | 1896.952 137 737   | 1896.952 137 737 | <  .001             |
+| Meantone, 7-limit CWE   | 1896.656 198 703   | 1896.656 198 703 | <  .001             |
+| Meantone, 7-limit CEE   | 1896.884 349 733   | 1896.884 349 752 | ~  .019             |
+| Meantone, 7-limit CBE   | 1897.014 734 962   | 1897.014 734 962 | <  .001             |
+| Meantone, 7-limit CTOP  | 1897.645 846 133   | 1897.645 846 857 | ~  .724             |
+| Meantone, 7-limit CTC   | 1896.882 590 845   | 1896.882 590 647 | ~  .198             |
+| BPS, 3.5.7-subgroup CTE |  441.143 147 022   |  441.143 147 023 | ~  .001             |
+| Quectismic, 5-limit CTE | 1901.955 309 743   | 1901.955 309 720 | ~  .023             |
+
+Care must be taken with very complex microtemperaments, for which the optimizer might be unsuitable. One particularly tricky case is demonstrated by quectismic, where the computed error on prime 5 has its sign flipped from true value as it accumulates after hundreds of generators: 
+
+|                    | Error maps of 5-limit CTE quectismic            |
+| ------------------ | :---------------------------------------------: |
+| Computed value (¢) | [0.000 000 000, +0.000 308 878, +0.000 006 160] |
+| True value (¢)     | [0.000 000 000, +0.000 308 855, -0.000 001 888] |
