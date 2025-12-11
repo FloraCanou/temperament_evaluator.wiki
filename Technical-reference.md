@@ -213,7 +213,7 @@ Returns what fraction the subgroup is to its minimal prime subgroup.
 
 `class Norm (wtype = None, wmode = 1, wstrength = 1, skew = 0, order = 2)`
 
-Tenney–Wilson parametric norm profile for the tuning space. See [Tenney–Wilson parametric norm profile](https://github.com/FloraCanou/temperament_evaluator/wiki/Tenney%E2%80%93Wilson-parametric-norm-profile) for how it works. 
+Parametric Tenney–Wilson norm profile for the tuning space. See [Parametric Tenney–Wilson norm](https://github.com/FloraCanou/temperament_evaluator/wiki/Parametric-Tenney%E2%80%93Wilson-norm) for how it works. 
 
 ### Parameters
 
