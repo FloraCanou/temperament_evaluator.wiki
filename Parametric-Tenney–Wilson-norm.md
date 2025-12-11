@@ -1,4 +1,4 @@
-The **Tenney–Wilson parametric norm** is a unified norm that uses a parameter, called *mode*, to extrapolate and interpolate the Tenney and Wilson norms. For a prime harmonic *q*, its interval norm is defined as 
+The **parametric Tenney–Wilson norm** is a unified norm that uses a parameter, called *mode*, to extrapolate and interpolate the Tenney and Wilson norms. For a prime harmonic *q*, its interval norm is defined as 
 
 $$ \left\lVert q \right\rVert = \left( \frac{1}{2} f^\left[ m\right] (q) \right)^s $$
 
