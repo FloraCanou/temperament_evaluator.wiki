@@ -308,7 +308,7 @@ Optimizes tunings. Custom norm profile, constraints and destretch are supported.
 Requires `te_common`. 
 
 > [!TIP]
-> We recommend to use `te_temperament_measures.tune` instead, which has a more accessible interface.
+> We recommend to use [Temperament.tune](#temperamenttune) instead, which has a more accessible interface.
 
 ## wrapper_main
 
@@ -346,7 +346,7 @@ Solves Euclidean tunings symbolically.
 Requires `te_common`. 
 
 > [!TIP]
-> We recommend to use `te_temperament_measures.tune` instead, which has a more accessible interface.
+> We recommend to use [Temperament.tune](#temperamenttune) instead, which has a more accessible interface.
 
 ## wrapper_symbolic
 
