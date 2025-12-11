@@ -322,7 +322,7 @@ Returns and displays the optimal generator tuning map, tempered tuning map, and 
     * Mapping of the temperament. 
 * `target` **(added since v1.16.0)**
     * Custom subgroup of the temperament. Default is prime harmonics. 
-* `subgroup **(deprecated since v1.16.0)**
+* `subgroup` **(deprecated since v1.16.0)**
     * Alias of `target`. 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
@@ -341,7 +341,7 @@ Legacy single-file edition (doesn't require `te_common.py`). Support for subgrou
 
 # te_symbolic
 
-Solves Euclidean tunings symbolically. *It is recommended to use `te_temperament_measures.tune` instead, which has a more accessible interface.*
+Solves Euclidean tunings symbolically. 
 
 Requires `te_common`. 
 
