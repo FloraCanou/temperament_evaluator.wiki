@@ -1,4 +1,4 @@
-Technical reference for **Temperament Evaluator v1.16.0**. 
+Technical reference for **Temperament Evaluator v1.17.0**. 
 
 # te_common
 
@@ -273,7 +273,7 @@ Converts a monzo to a ratio, subgroup monzo supported.
 * `subgroup_monzo`
     * The monzo to be converted. 
 * `subgroup`
-    * Subgroup of the monzo. 
+    * Subgroup for the monzo. 
 
 ## ratio2monzo
 
@@ -286,7 +286,7 @@ Converts a ratio to a monzo, subgroup monzo supported.
 * `ratio`
     * The ratio to be converted. 
 * `subgroup`
-    * Subgroup of the monzo. 
+    * Subgroup for the monzo. 
 
 ## breeds2mp
 
@@ -321,17 +321,17 @@ Returns and displays the optimal generator tuning map, tempered tuning map, and 
 * `breeds`
     * Mapping of the temperament. 
 * `target` **(added since v1.16.0)**
-    * Custom subgroup of the temperament. Default is prime harmonics. 
+    * Custom subgroup of the temperament. Default is prime limits. 
 * `subgroup` **(deprecated since v1.16.0)**
     * Alias of `target`. 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
-    * For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
+    * If set to `True`, for subgroup temperaments, the subgroup basis will be treated as if they were primes. Default is `False`. 
 * `constraint`
-    * Constrains this subgroup to pure. Default is empty. 
+    * Subgroup to be contrained to pure. Default is empty. 
 * `destretch`
-    * Destretches this ratio to pure. Default is empty. 
+    * Ratio to be destretched to pure. Default is empty. 
 * `show`
     * Displays the result. Default is `True`. 
 
@@ -359,17 +359,17 @@ Returns and displays the optimal generator tuning map, tempered tuning map, and 
 * `breeds`
     * Mapping of the temperament. 
 * `target` **(added since v1.16.0)**
-    * Custom subgroup of the temperament. Default is prime harmonics. 
+    * Custom subgroup of the temperament. Default is limits. 
 * `subgroup` **(deprecated since v1.16.0)**
     * Alias of `target`. 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
-    * For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
+    * If set to `True`, for subgroup temperaments, the subgroup basis will be treated as if they were primes. Default is `False`. 
 * `constraint`
-    * Constrains this subgroup to pure. Default is empty. 
+    * Subgroup to be contrained to pure. Default is empty. 
 * `destretch`
-    * Destretches this ratio to pure. Default is empty. 
+    * Ratio to be destretched to pure. Default is empty. 
 * `show`
     * Displays the result. Default is `True`. 
 
@@ -398,6 +398,7 @@ Regular temperament profile.
 
 ### Methods
 
+* [Temperament.from_comma_space](#temperamentfrom_comma_space)
 * [Temperament.from_comma_list](#temperamentfrom_comma_list)
 * [Temperament.form](#temperamentform)
 * [Temperament.tune](#temperamenttune)
@@ -405,18 +406,31 @@ Regular temperament profile.
 * [Temperament.wedgie](#temperamentwedgie)
 * [Temperament.comma_basis](#temperamentcomma_basis)
 
+### Temperament.from_comma_space
+
+`Temperament.from_comma_space (commas, target = None)` **(added since v1.17.0)**
+
+Constructs a temperament from its comma space (kernel). 
+
+#### Parameters
+
+* `commas`
+    * Subgroup of the commas to be tempered out. 
+* `target`
+    * Subgroup of the temperament. Default is prime limits. 
+
 ### Temperament.from_comma_list
 
-`Temperament.from_comma_list (monzos, subgroup = None)` **(added since v1.16.0)**
+`Temperament.from_comma_list (monzos, subgroup = None)` **(deprecated since v1.17.0)**
 
 Constructs a temperament from its comma list. 
 
 #### Parameters
 
 * `monzos`
-    * The monzo matrix representing the commas. 
+    * The monzo matrix representing the commas to be tempered out. 
 * `subgroup`
-    * Subgroup for the commas. Default is prime harmonics. 
+    * Subgroup the monzos are in. Default is prime limits. 
 
 ### Temperament.form
 
@@ -450,7 +464,7 @@ Calls `wrapper_main`/`wrapper_symbolic` and shows the generator, tuning map, err
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
-    * For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
+    * If set to `True`, for subgroup temperaments, the subgroup basis will be treated as if they were primes. Default is `False`. 
 * `constraint`
     * Constrains this subgroup to pure. Default is empty. 
 * `destretch`
@@ -471,7 +485,7 @@ Shows the complexity, error, and badness (simple and logflat).
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
-    * For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
+    * If set to `True`, for subgroup temperaments, the subgroup basis will be treated as if they were primes. Default is `False`. 
 * `error_scale`
     * Scales the error. Default is `1200` (cents).
 * `badness_scale`
@@ -584,9 +598,9 @@ Constructs a temperament from its comma list.
 ### Parameters
 
 * `monzos`
-    * The monzo matrix representing the commas. 
+    * The monzo matrix representing the commas to be tempered out. 
 * `subgroup`
-    * Subgroup for the commas. Default is prime harmonics. 
+    * Subgroup the monzos are in. Default is prime limits. 
 
 ## et_sequence
 
@@ -599,14 +613,14 @@ Finds the optimal GPV sequence for a temperament from its comma list.
 * `monzos`
     * The commas to be tempered out. Default is empty, implying **JI**. 
 * `subgroup`
-    * Custom subgroup for the mapping. Default is prime harmonics. 
+    * Custom subgroup of the val. Default is prime limits. 
     * \* At least one of the above must be specified, for the script to know the dimensionality. 
 * `ntype`
     * Averaging normalizer. See [`Temperament.temperament_measures`](#temperamenttemperament_measures). 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
-    * For subgroup temperaments, treats the basis as if they were primes. Default is `False`. 
+    * If set to `True`, for subgroup temperaments, the subgroup basis will be treated as if they were primes. Default is `False`. 
 * `cond`
     * Supports `"error"`, `"badness"`, or `"logflat badness"`. Default is `"error"`. 
 * `pv`
