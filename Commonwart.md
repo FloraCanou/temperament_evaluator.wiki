@@ -18,22 +18,21 @@ As the formal equave is pure in this process, using wart suffix to modify the ma
 
 ----
 
-Listed below are observed differences of each implementation from the specification as of December 2025. 
-
-:ice_cube:: This feature concerns input. :octocat:: This feature concerns output. 
+Listed below are observed differences of each implementation from the specification as of June 2026. 
 
 In the Temperament Finder: 
-* :ice_cube::octocat: Wart letters are supported up to "o", the 15th prime (47). 
-* :ice_cube::octocat: The wart letter "p" is used to make explicit that the number refers to the patent val, despite that "p" is logically the letter for the 16th prime (53). Combination of "p" and other wart letters is not allowed. 
-* :ice_cube::octocat: The wart letter "q" and after refers to each non-prime basis element of composite/fractional subgroup, respectively and temporarily. 
-* :ice_cube: If the wart prefix is omitted and the first element of the subgroup basis is not 2, the formal equave is *inferred* from the equal temperament number and the subgroup basis. For example, "13" of 3.5.7 would refer to ⟨13 19 23], whereas "25" of 3.5.7 would refer to ⟨40 58 70]. 
-* :ice_cube: Wart suffix may be used to modify the map of the formal equave. The first appearance of the letter is interpreted as minus 1 step for that prime. For example, "12a" would refer to ⟨11 19 28 34]. 
+* Wart letters are supported up to "o", the 15th prime (47). 
+* The wart letter "p" is used to make explicit that the number refers to the patent val, despite that "p" is logically the letter for the 16th prime (53). Combination of "p" and other wart letters is not allowed. 
+* The wart letter "q" and after refers to each non-prime basis element of composite/fractional subgroup, respectively and temporarily. 
+* If the wart prefix is omitted and the first element of the subgroup basis is not 2, the formal equave is *inferred* from the equal temperament number and the subgroup basis, though the output is normalized. For example, "13" of 3.5.7 is interpreted as ⟨13 19 23] (b13), whereas "25" of 3.5.7 is interpreted as ⟨40 58 70] (b40cd). 
+* Wart suffix may be used to modify the map of the formal equave. The first appearance of the letter is interpreted as minus 1 step for that prime, though the output is normalized. For example, "12a" is interpreted as ⟨11 19 28 34] (11bbbccccdddddd). 
 
 In the Temperament Calculator: 
-* :ice_cube: Wart prefix is not supported. Instead, the formal equave is derived from the first element of the subgroup basis. 
-* :ice_cube: Wart letters are supported up to "o", the 15th prime (47). 
-* :ice_cube: The wart letter "p" has no effects, despite that "p" is logically the letter for the 16th prime (53). "q" and after are reserved. 
-* :ice_cube: Wart suffix may be used to modify the map of the formal equave. The first appearance of the letter is interpreted as minus 1 step for that prime. For example, "12a" would refer to ⟨11 19 28 34]. 
+* Wart prefix is not supported. Instead, the formal equave is derived from the first element of the subgroup basis. 
+* Wart letters are supported up to "o", the 15th prime (47). 
+* The wart letter "p" has no effects, despite that "p" is logically the letter for the 16th prime (53). "q" and after are reserved. 
+* Wart suffix may be used to modify the map of the formal equave. The first appearance of the letter is interpreted as minus 1 step for that prime. For example, "12a" would refer to ⟨11 19 28 34]. 
 
 In the Temperament Evaluator: 
-* :ice_cube::octocat: Wart letters are supported up to "x", the 24th prime (89). "y" and "z" are reserved. 
+* Wart letters are supported up to "x", the 24th prime (89). "y" and "z" are reserved. 
+* An asterisk is appended for the output of non-patent vals in a composite/fractional subgroup. 
