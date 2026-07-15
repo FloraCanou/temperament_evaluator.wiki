@@ -1,4 +1,4 @@
-Technical reference for **Temperament Evaluator v1.17.0**. 
+Technical reference for **Temperament Evaluator v1.18.0**. 
 
 # te_common
 
@@ -131,7 +131,7 @@ Subgroup profile of just intonation.
 
 ### Parameters
 
-* `ratios`
+* `ratios` (**Deprecated since v1.18.0**)
     * List of ratios, fractional notation supported. 
 * `monzos`
     * Matrix of monzos, alternative way to initialize it. 
@@ -142,6 +142,7 @@ Subgroup profile of just intonation.
 
 ### Methods
 
+* [Subgroup.from_ratios](#subgroupfrom_ratios)
 * [Subgroup.basis_matrix_to](#subgroupbasis_matrix_to)
 * [Subgroup.ratios](#subgroupratios)
 * [Subgroup.just_tuning_map](#subgroupjust_tuning_map)
@@ -149,6 +150,17 @@ Subgroup profile of just intonation.
 * [Subgroup.is_prime_power](#subgroupis_prime_power)
 * [Subgroup.minimal_prime_subgroup](#subgroupminimal_prime_subgroup)
 * [Subgroup.index](#subgroupindex)
+
+### Subgroup.from_ratios
+
+`Subgroup.from_ratios (ratios)`
+
+Constructs a subgroup from a list of ratios. 
+
+#### Parameters
+
+* `ratios`
+    * the list of ratios. 
 
 ### Subgroup.basis_matrix_to
 
@@ -165,12 +177,12 @@ Returns the basis matrix with respect to another subgroup.
 
 `Subgroup.ratios (evaluate = False)`
 
-Returns a list of ratio objects or floats. 
+Returns a list of Ratio objects or floats. 
 
 #### Parameters
 
 * `evaluate`
-    * If set to `True`, returns floats; otherwise returns ratio objects. 
+    * If set to `True`, returns floats; otherwise returns Ratio objects. 
 
 ### Subgroup.just_tuning_map
 
