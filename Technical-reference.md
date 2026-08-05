@@ -1,4 +1,4 @@
-Technical reference for **Temperament Evaluator v1.18.0**. 
+Technical reference for **Temperament Evaluator v1.19.0**. 
 
 # te_common
 
@@ -143,8 +143,8 @@ Subgroup profile of just intonation.
 ### Methods
 
 * [Subgroup.from_ratios](#subgroupfrom_ratios)
+* [Subgroup.to_ratios](#subgroupto_ratios)
 * [Subgroup.basis_matrix_to](#subgroupbasis_matrix_to)
-* [Subgroup.ratios](#subgroupratios)
 * [Subgroup.just_tuning_map](#subgroupjust_tuning_map)
 * [Subgroup.is_prime](#subgroupis_prime)
 * [Subgroup.is_prime_power](#subgroupis_prime_power)
@@ -162,6 +162,17 @@ Constructs a subgroup from a list of ratios.
 * `ratios`
     * the list of ratios. 
 
+### Subgroup.to_ratios
+
+`Subgroup.to_ratios (evaluate = False)`
+
+Returns a list of ratios in Ratio objects or floats. 
+
+#### Parameters
+
+* `evaluate`
+    * If set to `True`, returns floats; otherwise returns Ratio objects. 
+
 ### Subgroup.basis_matrix_to
 
 `Subgroup.basis_matrix_to (other)`
@@ -173,17 +184,6 @@ Returns the basis matrix with respect to another subgroup.
 * `other`
     * The other subgroup. 
 
-### Subgroup.ratios
-
-`Subgroup.ratios (evaluate = False)`
-
-Returns a list of Ratio objects or floats. 
-
-#### Parameters
-
-* `evaluate`
-    * If set to `True`, returns floats; otherwise returns Ratio objects. 
-
 ### Subgroup.just_tuning_map
 
 `Subgroup.just_tuning_map (scalar = SCALAR.OCTAVE)`
@@ -193,7 +193,7 @@ Returns the just tuning map.
 #### Parameters
 
 * `scalar`
-    * Scales the map. Default is `1`, so the map is in octaves. 
+    * Scales the map. Default is `SCALAR.OCTAVE`, so the map is in octaves. 
 
 ### Subgroup.is_prime
 
@@ -215,11 +215,16 @@ Returns the smallest prime subgroup that contains this subgroup.
 
 ### Subgroup.index
 
-`Subgroup.index ()`
+`Subgroup.index (other = None)`
 
-Returns what fraction the subgroup is to its minimal prime subgroup. 
-* **1**: it's a prime subgroup. 
+Returns what fraction the subgroup is to another subgroup. Defaults to the minimal prime subgroup if not specified. 
+* **1**: it's a formally prime subgroup. 
 * **inf**: it's a degenerate subgroup. 
+
+#### Parameters
+
+* `other` **(added since v1.19.0)**
+    * The other subgroup. 
 
 ## Norm
 
@@ -324,7 +329,7 @@ Requires `te_common`.
 
 ## wrapper_main
 
-`wrapper_main (breeds, target = None, norm = Norm (), inharmonic = False, constraint = None, destretch = None, show = True, *, subgroup = None)`
+`wrapper_main (breeds, target = None, norm = Norm (), inharmonic = False, constraint = None, destretch = None, show = True)`
 
 Returns and displays the optimal generator tuning map, tempered tuning map, and error map in cents for a temperament. 
 
@@ -332,10 +337,8 @@ Returns and displays the optimal generator tuning map, tempered tuning map, and 
 
 * `breeds`
     * Mapping of the temperament. 
-* `target` **(added since v1.16.0)**
+* `target`
     * Custom subgroup of the temperament. Default is prime limits. 
-* `subgroup` **(deprecated since v1.16.0)**
-    * Alias of `target`. 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
@@ -346,10 +349,6 @@ Returns and displays the optimal generator tuning map, tempered tuning map, and 
     * Ratio to be destretched to pure. Default is empty. 
 * `show`
     * Displays the result. Default is `True`. 
-
-# te_optimizer_legacy
-
-Legacy single-file edition (doesn't require `te_common.py`). Support for subgroup tuning is limited. 
 
 # te_symbolic
 
@@ -370,10 +369,8 @@ Returns and displays the optimal generator tuning map, tempered tuning map, and 
 
 * `breeds`
     * Mapping of the temperament. 
-* `target` **(added since v1.16.0)**
-    * Custom subgroup of the temperament. Default is limits. 
-* `subgroup` **(deprecated since v1.16.0)**
-    * Alias of `target`. 
+* `target`
+    * Custom subgroup of the temperament. Default is prime limits. 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
@@ -600,19 +597,6 @@ Constructs a temperament from equal temperaments.
     * The equal temperament list in wart notation. 
 * `subgroup`
     * Subgroup for the equal temperament list. 
-
-## comma_construct
-
-`comma_construct (monzos, subgroup = None)` **(deprecated since v1.16.0)**
-
-Constructs a temperament from its comma list. 
-
-### Parameters
-
-* `monzos`
-    * The monzo matrix representing the commas to be tempered out. 
-* `subgroup`
-    * Subgroup the monzos are in. Default is prime limits. 
 
 ## et_sequence
 
