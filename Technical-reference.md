@@ -348,7 +348,7 @@ Returns and displays the optimal generator tuning map, tempered tuning map, and 
 * `destretch`
     * Ratio to be destretched to pure. Default is empty. 
 * `show`
-    * Displays the result. Default is `True`. 
+    * Whether to display the result. Default is `True`. 
 
 # te_symbolic
 
@@ -380,7 +380,7 @@ Returns and displays the optimal generator tuning map, tempered tuning map, and 
 * `destretch`
     * Ratio to be destretched to pure. Default is empty. 
 * `show`
-    * Displays the result. Default is `True`. 
+    * Whether to display the result. Default is `True`. 
 
 # te_temperament_measures
 
@@ -492,11 +492,23 @@ Shows the complexity, error, and badness (simple and logflat).
 
 Returns and shows the wedgie for the temperament. 
 
+#### Parameters
+
+* `norm`
+    * Norm profile for the tuning space. See [#Norm](#norm). 
+* `show`
+    * Whether to display the result. Default is `True`. 
+
 ### Temperament.comma_basis 
 
 `Temperament.comma_basis (show = True)`
 
 Returns and shows a comma basis for the temperament. 
+
+#### Parameters
+
+* `show`
+    * Whether to display the result. Default is `True`. 
 
 # te_equal
 
@@ -598,7 +610,7 @@ Finds the optimal GPV sequence for a temperament from its comma list.
     * Custom subgroup of the val. Default is prime limits. 
     * \* At least one of the above must be specified, for the script to know the dimensionality. 
 * `ntype`
-    * Averaging normalizer. See [#`Temperament.temperament_measures`](#temperamenttemperament_measures). 
+    * Averaging normalizer. See [#Temperament.temperament_measures](#temperamenttemperament_measures). 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
