@@ -1,4 +1,4 @@
-Technical reference for **Temperament Evaluator v1.19.0**. 
+Technical reference for **Temperament Evaluator v1.20.0**. 
 
 # te_common
 
@@ -125,7 +125,7 @@ Enter a ratio for the equave, returns the equave-complement ratio.
 
 ## Subgroup
 
-`class Subgroup (ratios = None, monzos = None, saturate = False, normalize = True)`
+`class Subgroup (ratios = None, monzos = None, *, saturate = False, normalize = True)`
 
 Subgroup profile of just intonation. 
 
@@ -134,7 +134,7 @@ Subgroup profile of just intonation.
 * `ratios` (**Deprecated since v1.18.0**)
     * List of ratios, fractional notation supported. 
 * `monzos`
-    * Matrix of monzos, alternative way to initialize it. 
+    * The basis of the subgroup in monzo matrix (an array of column vectors). 
 * `saturate`
     * Whether to saturate the subgroup. Default is `False`. 
 * `normalize`
@@ -408,7 +408,6 @@ Regular temperament profile.
 ### Methods
 
 * [Temperament.from_comma_space](#temperamentfrom_comma_space)
-* [Temperament.from_comma_list](#temperamentfrom_comma_list)
 * [Temperament.form](#temperamentform)
 * [Temperament.tune](#temperamenttune)
 * [Temperament.temperament_measures](#temperamenttemperament_measures)
@@ -427,19 +426,6 @@ Constructs a temperament from its comma space (kernel).
     * Subgroup of the commas to be tempered out. 
 * `target`
     * Subgroup of the temperament. Default is prime limits. 
-
-### Temperament.from_comma_list
-
-`Temperament.from_comma_list (monzos, subgroup = None)` **(deprecated since v1.17.0)**
-
-Constructs a temperament from its comma list. 
-
-#### Parameters
-
-* `monzos`
-    * The monzo matrix representing the commas to be tempered out. 
-* `subgroup`
-    * Subgroup the monzos are in. Default is prime limits. 
 
 ### Temperament.form
 
@@ -607,18 +593,18 @@ Finds the optimal GPV sequence for a temperament from its comma list.
 ### Parameters
 
 * `monzos`
-    * The commas to be tempered out. Default is empty, implying **JI**. 
+    * The commas in monzo matrix (an array of column vectors) to be tempered out. Default is empty, implying **JI**. 
 * `subgroup`
     * Custom subgroup of the val. Default is prime limits. 
     * \* At least one of the above must be specified, for the script to know the dimensionality. 
 * `ntype`
-    * Averaging normalizer. See [`Temperament.temperament_measures`](#temperamenttemperament_measures). 
+    * Averaging normalizer. See [#`Temperament.temperament_measures`](#temperamenttemperament_measures). 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
     * If set to `True`, for subgroup temperaments, the subgroup basis will be treated as if they were primes. Default is `False`. 
 * `cond`
-    * Supports `"error"`, `"badness"`, or `"logflat badness"`. Default is `"error"`. 
+    * Condition on which the sequence is generated. Choose from `"error"`, `"badness"`/`"simple badness"`, `"logflat badness"`, or `"none"`. Default is `"error"`. 
 * `pv`
     * If set to `True`, only patent vals will be considered. Default is `False`. 
 * `prog`
@@ -627,9 +613,6 @@ Finds the optimal GPV sequence for a temperament from its comma list.
     * Temperaments failing this will not be shown. Default is `20`. 
 * `search_range`
     * Specifies the upper bound where to stop searching. Default is `1200`. 
-
-> [!NOTE]
-> A single monzo should be entered as a vector. A monzo list should be entered as an array of column vectors. 
 
 ## is_monotonic
 
@@ -641,7 +624,7 @@ Checks if a breed is monotonic with respect to a set of intervals.
 * `breed`
     * The breed in question. 
 * `monzos`
-    * The monzo matrix representing the intervals. 
+    * The monzo matrix (an array of column vectors) representing the intervals. 
 * `show`
     * Displays the number of steps the intervals are mapped to. Default is `False`. 
 
@@ -691,7 +674,7 @@ Shows the complexity spectrum of a temperament.
 
 `diamond_monzos_gen (limit, eq = None, excl = [], comp = True, sort = None)`
 
-Generates a monzo list for a tonality diamond. 
+Generates a monzo matrix for a tonality diamond. 
 
 ### Parameters
 
