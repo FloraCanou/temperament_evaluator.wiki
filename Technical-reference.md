@@ -1,4 +1,8 @@
-Technical reference for **Temperament Evaluator v1.20.0**. 
+Technical reference for **Temperament Evaluator v1.21.0**. 
+
+This version was developed and tested on **Python v3.13.7**, **SciPy v1.16.2**, **SymPy v1.14.0**, and **tqdm v4.67.1**. 
+
+**No AI was used** in the development of this library and its documentation. 
 
 # te_common
 
@@ -125,20 +129,20 @@ Enter a ratio for the equave, returns the equave-complement ratio.
 
 ## Subgroup
 
-`class Subgroup (ratios = None, monzos = None, *, saturate = False, normalize = True)`
+`class Subgroup (monzos, *, normalize = True, saturate = False)`
 
 Subgroup profile of just intonation. 
 
 ### Parameters
 
-* `ratios` (**Deprecated since v1.18.0**)
-    * List of ratios, fractional notation supported. 
 * `monzos`
     * The basis of the subgroup in monzo matrix (an array of column vectors). 
-* `saturate`
-    * Whether to saturate the subgroup. Default is `False`. 
 * `normalize`
-    * Whether to normalize the subgroup. Default is `True`. 
+    * Whether to normalize the mapping. Default is `True`. 
+    * Overrides `saturate`. **(changed in v1.21.0)**
+* `saturate`
+    * Whether to saturate the mapping. Default is `False`. 
+    * Has no effects if `normalize` is `False`. **(changed in v1.21.0)**
 
 ### Methods
 
@@ -279,6 +283,21 @@ Returns the interval-space transform of some intervals in a subgroup.
 * `subgroup`
     * Subgroup for the monzos. 
 
+## canonicalize
+
+`canonicalize (main, saturate = True, axis = AXIS.ROW, *, normalize = None)`
+
+Normalize a matrix to Hermite normal form along a certain axis. 
+
+* `main`
+    * Main matrix to be canonicalized. 
+* `saturate`
+    * Whether to saturate the matrix. 
+* `axis`
+    * Axis along which to conduct the canonicalization. 
+* `normalize` **(deprecated since v1.21.0)**
+    * Has no effect. 
+
 ## monzo2ratio
 
 `monzo2ratio (subgroup_monzo, subgroup = None)`
@@ -390,7 +409,7 @@ Requires `te_common`, `te_optimizer`, and optionally `te_symbolic`.
 
 ## Temperament
 
-`class Temperament (breeds, subgroup = None, *, saturate = True, normalize = True)`
+`class Temperament (breeds, subgroup = None, *, normalize = True, saturate = True)`
 
 Regular temperament profile. 
 
@@ -400,10 +419,12 @@ Regular temperament profile.
     * Mapping of the temperament. 
 * `subgroup`
     * Custom subgroup of the temperament. 
-* `saturate`
-    * Whether to saturate the mapping. Default is `True`. 
 * `normalize`
     * Whether to normalize the mapping. Default is `True`. 
+    * Overrides `saturate`. **(changed in v1.21.0)**
+* `saturate`
+    * Whether to saturate the mapping. Default is `True`. 
+    * Has no effects if `normalize` is `False`. **(changed in v1.21.0)**
 
 ### Methods
 
@@ -490,7 +511,7 @@ Shows the complexity, error, and badness (simple and logflat).
 
 `Temperament.wedgie (norm = Norm (wmode = 0, wstrength = 0), show = True)`
 
-Returns and shows the wedgie for the temperament. 
+Returns and displays the wedgie for the temperament. Similar to [breeds2wedgie](#breeds2wedgie) but supports transformation, useful for computational purposes. 
 
 #### Parameters
 
@@ -503,12 +524,34 @@ Returns and shows the wedgie for the temperament.
 
 `Temperament.comma_basis (show = True)`
 
-Returns and shows a comma basis for the temperament. 
+Returns and displays a comma basis for the temperament. 
 
 #### Parameters
 
 * `show`
     * Whether to display the result. Default is `True`. 
+
+## breeds2wedgie
+
+`breeds2wedgie (breeds)`
+
+Takes a mapping, returns the corresponding wedgie. Use [Temperament.wedgie](#Temperamentwedgie) if you need transformation. 
+
+### Parameters
+
+* breeds
+    * Mapping of the temperament to be converted. 
+
+## wedgie2breeds
+
+`wedgie2breeds (wedgie)
+
+Takes a wedgie, returns the corresponding mapping if decomposable, or None otherwise. Gene Ward Smith's algorithm.
+
+### Parameters
+
+* wedgie
+    * Weddgie of the temperament to be converted. 
 
 # te_equal
 
@@ -650,7 +693,7 @@ Requires `te_common` and `te_temperament_measures`.
 
 ## TemperamentLattice
 
-`class Temperament (breeds, subgroup = None, *, saturate = True, normalize = True)`
+`class Temperament (breeds, subgroup = None, *, normalize = True, saturate = True)`
 
 Specialized regular temperament profile. 
 
@@ -660,10 +703,12 @@ Specialized regular temperament profile.
     * Mapping of the temperament. 
 * `subgroup`
     * Custom subgroup of the temperament. 
-* `saturate`
-    * Whether to saturate the mapping. Default is `True`. 
 * `normalize`
     * Whether to normalize the mapping. Default is `True`. 
+    * Overrides `saturate`. **(changed in v1.21.0)**
+* `saturate`
+    * Whether to saturate the mapping. Default is `True`. 
+    * Has no effects if `normalize` is `False`. **(changed in v1.21.0)**
 
 ### Methods
 
