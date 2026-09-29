@@ -1,4 +1,4 @@
-Technical reference for **Temperament Evaluator v1.21.0**. 
+Technical reference for **Temperament Evaluator v1.21.1**. 
 
 This version was developed and tested on **Python v3.13.7**, **SciPy v1.16.2**, **SymPy v1.14.0**, and **tqdm v4.67.1**. 
 
@@ -287,7 +287,7 @@ Returns the interval-space transform of some intervals in a subgroup.
 
 `canonicalize (main, saturate = True, axis = AXIS.ROW, *, normalize = None)`
 
-Normalize a matrix to Hermite normal form along a certain axis. 
+Normalizes a matrix to Hermite normal form, and optionally saturates it along a certain axis. 
 
 * `main`
     * Main matrix to be canonicalized. 
