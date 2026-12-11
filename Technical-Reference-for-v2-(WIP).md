@@ -14,8 +14,6 @@ Common infrastructure. Required by virtually all subsequent modules.
     * 0
 * `AXIS.COL`
     * 1
-* `AXIS.VEC`
-    * 2
 * `PRIME_LIST_LEN`
     * 24
 * `PRIME_LIST`
@@ -27,15 +25,15 @@ Common infrastructure. Required by virtually all subsequent modules.
 
 ## Ratio
 
-`class Ratio (num, den)`
+`class Ratio (fractions.Fraction)`
 
-Ratio in fraction notation. 
+Ratio in fraction. Inherits native Python Fraction class. 
 
-### Parameters
+### Properties
 
-* `num`
+* `Ratio.num`
     * The numerator. 
-* `den`
+* `Ratio.den`
     * The denominator. 
 
 ### Methods
@@ -50,11 +48,9 @@ Ratio in fraction notation.
 
 ### Ratio.from_string
 
-`Ratio.from_string (s)`
+`Ratio.from_string (s)` **(deprecated since v2.0.0)**
 
-Creates a ratio from a string.
-
-#### Parameters
+Creates a ratio from a string. Deprecated since v2.0.0 as string can be entered directly now. 
 
 * `s`
     * String representation of the ratio. 
@@ -65,16 +61,14 @@ Creates a ratio from a string.
 
 Creates a ratio from a list/tuple.
 
-#### Parameters
-
 * `t`
     * List/tuple representation of the ratio. 
 
 ### Ratio.value
 
-`Ratio.value ()`
+`Ratio.value ()` **(deprecated sinve v2.0.0)**
 
-Returns the value of the ratio as a float.
+Returns the value of the ratio as a float. Deprecated since v2.0.0 as conversion is now trivial. 
 
 ### Ratio.oct_count
 
@@ -87,8 +81,6 @@ Returns the number of full octaves the ratio has.
 `Ratio.eq_count (eq)`
 
 Enter a ratio for the equave, returns the number of full equaves the ratio has. 
-
-#### Parameters
 
 * `eq`
     * The equave. 
@@ -105,8 +97,6 @@ Returns the octave-reduced ratio.
 
 Enter a ratio for the equave, returns the equave-reduced ratio. 
 
-#### Parameters
-
 * `eq`
     * The equave. 
 
@@ -122,8 +112,6 @@ Returns the octave-complement ratio.
 
 Enter a ratio for the equave, returns the equave-complement ratio. 
 
-#### Parameters
-
 * `eq`
     * The equave. 
 
@@ -132,8 +120,6 @@ Enter a ratio for the equave, returns the equave-complement ratio.
 `class Subgroup (monzos, *, normalize = True, saturate = False)`
 
 Subgroup profile of just intonation. 
-
-### Parameters
 
 * `monzos`
     * The basis of the subgroup in monzo matrix (an array of column vectors). 
@@ -144,15 +130,26 @@ Subgroup profile of just intonation.
     * Whether to saturate the mapping. Default is `False`. 
     * Has no effects if `normalize` is `False`. **(changed in v1.21.0)**
 
+### Properties
+
+* `Subgroup.basis_matrix`
+    * The basis matrix. 
+
 ### Methods
 
 * [Subgroup.from_ratios](#subgroupfrom_ratios)
 * [Subgroup.to_ratios](#subgroupto_ratios)
-* [Subgroup.basis_matrix_to](#subgroupbasis_matrix_to)
+* [Subgroup.cokernel_basis](#subgroupcokernel_basis)
+* [Subgroup.cokernel](#subgroupcokernel)
 * [Subgroup.just_tuning_map](#subgroupjust_tuning_map)
 * [Subgroup.is_prime](#subgroupis_prime)
+* [Subgroup.is_power](#subgroupis_power)
 * [Subgroup.is_prime_power](#subgroupis_prime_power)
 * [Subgroup.minimal_prime_subgroup](#subgroupminimal_prime_subgroup)
+* [Subgroup.reconstruct](#subgroupreconstruct)
+* [Subgroup.represent](#subgrouprepresent)
+* [Subgroup.restrict](#subgrouprestrict)
+* [Subgroup.basis_matrix_to](#subgroupbasis_matrix_to)
 * [Subgroup.index](#subgroupindex)
 
 ### Subgroup.from_ratios
@@ -160,8 +157,6 @@ Subgroup profile of just intonation.
 `Subgroup.from_ratios (ratios, *, normalize = True, saturate = False)`
 
 Constructs a subgroup from a list of ratios. 
-
-#### Parameters
 
 * `ratios`
     * the list of ratios. 
@@ -178,29 +173,26 @@ Constructs a subgroup from a list of ratios.
 
 Returns a list of ratios in Ratio objects or floats. 
 
-#### Parameters
-
 * `evaluate`
     * If set to `True`, returns floats; otherwise returns Ratio objects. 
 
-### Subgroup.basis_matrix_to
+### Subgroup.cokernel_basis
 
-`Subgroup.basis_matrix_to (other)`
+`Subgroup.cokernel_basis ()` **(added since v2.0.0)**
 
-Returns the basis matrix with respect to another subgroup. 
+Returns a basis matrix for the cokernel. Note that trailing zeros in the basis matrix has an effect here. Alias: `Subgroup.cokernel`. 
 
-#### Parameters
+### Subgroup.cokernel
 
-* `other`
-    * The other subgroup. 
+`Subgroup.cokernel ()` **(added since v2.0.0)**
+
+Alias of [Subgroup.cokernel_basis](#subgroupcokernel_basis). 
 
 ### Subgroup.just_tuning_map
 
 `Subgroup.just_tuning_map (scalar = SCALAR.OCTAVE)`
 
 Returns the just tuning map. 
-
-#### Parameters
 
 * `scalar`
     * Scales the map. Default is `SCALAR.OCTAVE`, so the map is in octaves. 
@@ -211,11 +203,17 @@ Returns the just tuning map.
 
 Returns whether the subgroup has a basis of only primes. 
 
-### Subgroup.is_prime_power
+### Subgroup.is_power
 
-`Subgroup.is_prime_power ()`
+`Subgroup.is_power ()` **(renamed in v2.0.0, from Subgroup.is_prime_power)**
 
 Returns whether the subgroup has a basis of only primes and/or their powers. 
+
+### Subgroup.is_prime_power
+
+`Subgroup.is_prime_power ()` **(deprecated since v2.0.0)**
+
+Alias of [Subgroup.is_power](#subgroupis_power). Deprecated since v2.0.0. 
 
 ### Subgroup.minimal_prime_subgroup
 
@@ -223,15 +221,47 @@ Returns whether the subgroup has a basis of only primes and/or their powers.
 
 Returns the smallest prime subgroup that contains this subgroup. 
 
+### Subgroup.reconstruct
+
+`Subgroup.reconstruct (subgroup_monzos)`
+
+Reconstructs a subgroup monzo matrix in terms of JI. Vector/matrix in vector/matrix out, but the length is cast to fit the subgroup's length. Inverse of [Subgroup.represent](#subgrouprepresent). 
+
+* `subgroup_monzos`
+    * The monzo vector/matrix in terms of the subgroup. 
+
+### Subgroup.represent
+
+`Subgroup.represent (monzos)`
+
+Represents a monzo matrix in terms of the subgroup. Vector/matrix in vector/matrix out, but the length is cast to fit the subgroup's length. Inverse of [Subgroup.reconstruct](#subgroupreconstruct). 
+
+* `monzos`
+    * The monzo vector/matrix in terms of JI. 
+
+### Subgroup.restrict
+
+`Subgroup.restrict (breeds)`
+
+Restricts a breed matrix to the subgroup. Vector/matrix in vector/matrix out, but the length is cast to fit the subgroup's length. 
+
+* `monzos`
+    * The breed vector/matrix. 
+
+### Subgroup.basis_matrix_to
+
+`Subgroup.basis_matrix_to (other)` **(deprecated since v2.0.0)**
+
+Returns the basis matrix with respect to another subgroup. Displaced by `relative_basis_matrix` since v2.0.0. 
+
+* `other`
+    * The other subgroup. 
+
 ### Subgroup.index
 
-`Subgroup.index (other = None)`
+`Subgroup.index (other = None)` **(deprecated since v2.0.0)**
 
-Returns what fraction the subgroup is to another subgroup. Defaults to the minimal prime subgroup if not specified. 
-* **1**: it's a formally prime subgroup. 
-* **inf**: it's a degenerate subgroup. 
-
-#### Parameters
+Returns what fraction the subgroup is to another subgroup. Defaults to the minimal prime subgroup if not specified. Displaced by relative_index since v2.0.0. 
 
 * `other` **(added since v1.19.0)**
     * The other subgroup. 
