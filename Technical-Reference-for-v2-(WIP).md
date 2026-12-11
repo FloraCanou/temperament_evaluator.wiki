@@ -272,8 +272,6 @@ Returns what fraction the subgroup is to another subgroup. Defaults to the minim
 
 Parametric Tenney–Wilson norm profile for the tuning space. See [Parametric Tenney–Wilson norm](https://github.com/FloraCanou/temperament_evaluator/wiki/Parametric-Tenney%E2%80%93Wilson-norm) for how it works. 
 
-### Parameters
-
 * `wtype`
     * Presets for the weight. Overrides `wmode` and `wstrength`. Choose from `"tenney"`, `"equilateral"`, and `"wilson"`/`"benedetti"`. Default is empty. 
 * `wmode`
@@ -297,9 +295,7 @@ Parametric Tenney–Wilson norm profile for the tuning space. See [Parametric Te
 
 `val_transform (subgroup_vals, subgroup = None)`
 
-Returns the val-space transform of some vals in a subgroup. 
-
-#### Parameters
+Returns the val-space transform of some vals in a subgroup **inharmonically**. 
 
 * `subgroup_vals`
     * The subgroup-val matrix to be transformed. 
@@ -311,15 +307,37 @@ Returns the val-space transform of some vals in a subgroup.
 
 `interval_transform (subgroup_intervals, subgroup = None)`
 
-Returns the interval-space transform of some intervals in a subgroup. 
-
-#### Parameters
+Returns the interval-space transform of some intervals in a subgroup **inharmonically**. 
 
 * `subgroup_intervals`
     * The subgroup-interval matrix to be transformed. 
 * `subgroup`
     * Subgroup for the subgroup-interval matrix. 
     * Defaults to prime limits. **(changed in v1.22.0)**
+
+## relative_basis_matrix
+
+`relative_basis_matrix (subgroup1, subgroup2 = None)`
+
+Returns the basis matrix of the first subgroup with respect to the other subgroup. Defaults to the minimal prime subgroup if not specified. Otherwise equivalent to `subgroup2.represent (subgroup1.basis_matrix)`. 
+
+* `subgroup1`
+    * The first subgroup. 
+* `subgroup2`
+    * The other subgroup. 
+    * Defaults to the minimal prime subgroup. 
+
+## relative_index
+
+`relative_index (subgroup1, subgroup2 = None)`
+
+Returns what fraction the first subgroup is to the other subgroup. Defaults to the minimal prime subgroup if not specified. 1: it's a formally prime subgroup; inf: it's a degenerate subgroup. Used to validate temperament complexity and badness. 
+
+* `subgroup1`
+    * The first subgroup. 
+* `subgroup2`
+    * The other subgroup. 
+    * Defaults to the minimal prime subgroup. 
 
 ## canonicalize
 
@@ -338,28 +356,24 @@ Normalizes a matrix to Hermite normal form, and optionally saturates it along a 
 
 ## monzo2ratio
 
-`monzo2ratio (subgroup_monzo, subgroup = None)`
+`monzo2ratio (monzo, *, subgroup = None)`
 
-Converts a monzo to a ratio, subgroup monzo supported.
+Converts a monzo to a ratio.
 
-### Parameters
-
-* `subgroup_monzo`
+* `monzo`
     * The monzo to be converted. 
-* `subgroup`
+* `subgroup` **(deprecated since v2.0.0)**
     * Subgroup for the monzo. 
 
 ## ratio2monzo
 
-`ratio2monzo (ratio, subgroup = None)`
+`ratio2monzo (ratio, *, subgroup = None)`
 
-Converts a ratio to a monzo, subgroup monzo supported.
-
-### Parameters
+Converts a ratio to a monzo.
 
 * `ratio`
     * The ratio to be converted. 
-* `subgroup`
+* `subgroup` **(deprecated since v2.0.0)**
     * Subgroup for the monzo. 
 
 ## breeds2mp
@@ -367,8 +381,6 @@ Converts a ratio to a monzo, subgroup monzo supported.
 `breeds2mp (breeds, subgroup)`
 
 Converts an array of breeds in a subgroup to the corresponding array of breeds in the minimal prime subgroup. 
-
-### Parameters
 
 * `breeds`
     * Mapping of the temperament. 
