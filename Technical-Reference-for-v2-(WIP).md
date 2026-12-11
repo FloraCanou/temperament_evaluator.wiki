@@ -317,7 +317,7 @@ Returns the interval-space transform of some intervals in a subgroup **inharmoni
 
 ## relative_basis_matrix
 
-`relative_basis_matrix (subgroup1, subgroup2 = None)`
+`relative_basis_matrix (subgroup1, subgroup2 = None)` **(added since v2.0.0)**
 
 Returns the basis matrix of the first subgroup with respect to the other subgroup. Defaults to the minimal prime subgroup if not specified. Otherwise equivalent to `subgroup2.represent (subgroup1.basis_matrix)`. 
 
@@ -329,9 +329,9 @@ Returns the basis matrix of the first subgroup with respect to the other subgrou
 
 ## relative_index
 
-`relative_index (subgroup1, subgroup2 = None)`
+`relative_index (subgroup1, subgroup2 = None)` **(added since v2.0.0)**
 
-Returns what fraction the first subgroup is to the other subgroup. Defaults to the minimal prime subgroup if not specified. 1: it's a formally prime subgroup; inf: it's a degenerate subgroup. Used to validate temperament complexity and badness. 
+Returns what fraction the first subgroup is to the other subgroup. Defaults to the minimal prime subgroup if not specified. **1**: it's a formally prime subgroup; **inf**: it's a degenerate subgroup. Used to validate temperament complexity and badness. 
 
 * `subgroup1`
     * The first subgroup. 
@@ -378,14 +378,14 @@ Converts a ratio to a monzo.
 
 ## breeds2mp
 
-`breeds2mp (breeds, subgroup)`
+`breeds2mp (subgroup_breeds, subgroup)`
 
 Converts an array of breeds in a subgroup to the corresponding array of breeds in the minimal prime subgroup. 
 
-* `breeds`
-    * Mapping of the temperament. 
+* `subgroup_breeds`
+    * The subgroup-breed matrix to be converted. 
 * `subgroup`
-    * Subgroup of the temperament. 
+    * Subgroup for the subgroup-breed matrix. 
 
 # te_optimizer
 
