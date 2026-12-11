@@ -1,6 +1,6 @@
-Technical reference for **Temperament Evaluator v1.21.1**. 
+Technical reference for **Temperament Evaluator v1.22.0**. 
 
-This version was developed and tested on **Python v3.13.7**, **SciPy v1.16.2**, **SymPy v1.14.0**, and **tqdm v4.67.1**. 
+This version was developed and tested on **Python v3.14.7**, **SciPy v1.18.1**, **SymPy v1.14.0**, and **tqdm v4.70.1**. 
 
 **No AI was used** in the development of this library and its documentation. 
 
@@ -157,7 +157,7 @@ Subgroup profile of just intonation.
 
 ### Subgroup.from_ratios
 
-`Subgroup.from_ratios (ratios)`
+`Subgroup.from_ratios (ratios, *, normalize = True, saturate = False)`
 
 Constructs a subgroup from a list of ratios. 
 
@@ -165,6 +165,12 @@ Constructs a subgroup from a list of ratios.
 
 * `ratios`
     * the list of ratios. 
+* `normalize` **(added since v1.22.0)**
+    * Whether to normalize the mapping. Default is `True`. 
+    * Overrides `saturate`. 
+* `saturate` **(added since v1.22.0)**
+    * Whether to saturate the mapping. Default is `False`. 
+    * Has no effects if `normalize` is `False`. 
 
 ### Subgroup.to_ratios
 
@@ -259,29 +265,31 @@ Parametric Tenney–Wilson norm profile for the tuning space. See [Parametric Te
 
 ### Norm.val_transform
 
-`val_transform (vals, subgroup)`
+`val_transform (subgroup_vals, subgroup = None)`
 
 Returns the val-space transform of some vals in a subgroup. 
 
 #### Parameters
 
-* `vals`
-    * The val matrix to be transformed. 
+* `subgroup_vals`
+    * The subgroup-val matrix to be transformed. 
 * `subgroup`
-    * Subgroup for the breeds. 
+    * Subgroup for the subgroup-val matrix. 
+    * Defaults to prime limits. **(changed in v1.22.0)**
 
 ### Norm.interval_transform
 
-`interval_transform (intervals, subgroup)`
+`interval_transform (subgroup_intervals, subgroup = None)`
 
 Returns the interval-space transform of some intervals in a subgroup. 
 
 #### Parameters
 
-* `intervals`
-    * The interval matrix to be transformed. 
+* `subgroup_intervals`
+    * The subgroup-interval matrix to be transformed. 
 * `subgroup`
-    * Subgroup for the monzos. 
+    * Subgroup for the subgroup-interval matrix. 
+    * Defaults to prime limits. **(changed in v1.22.0)**
 
 ## canonicalize
 
