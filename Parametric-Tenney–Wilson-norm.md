@@ -13,11 +13,11 @@ The two parameters are
 Generally speaking, the mode *m* determines how fast the weight curve rolls off, and the strength *s* is the amount of weight applied to each prime (negative value means inverse application). Technically, each mode *m* can take a distinct strength *s*(*m*), but for simplicity's sake, we limit it to one-hot configurations here. This combination already provides a vast number of distinct weight curves that should cover most if not all tuning demands in practice. 
 
 The common norms can be specified as follows. 
-* The **Wilson norm** corresponds to the 0th mode with a unit strength: m = 0, s = 1, so that ‖*q*‖ = *q*/2. 
-* The **Tenney norm** corresponds to the 1st mode with a unit strength: m = 1, s = 1, so that ‖*q*‖ = log2(*q*). 
-* The **equilateral norm** corresponds to any mode with zero strengths: s = 0, so that ‖*q*‖ = 1. 
+* The **Wilson norm** corresponds to the 0th mode with a unit strength: *m* = 0, *s* = 1, so that ‖*q*‖ = *q*/2. 
+* The **Tenney norm** corresponds to the 1st mode with a unit strength: *m* = 1, *s* = 1, so that ‖*q*‖ = log2(*q*). 
+* The **equilateral norm** corresponds to any mode with zero strengths: *s* = 0, so that ‖*q*‖ = 1. 
 
-Note the extra 1/2 factor in this definition of the Wilson norm. This fixes the weight of prime 2 to unity and is necessary for this unified definition. 
+Note the extra 1/2 factor in this definition of the Wilson norm. This fixes the weight of prime 2 to unity and is necessary for this unified definition. We might call it the **normalized Wilson norm**, to distinguish it from the original Wilson norm. 
 
 ## Extrapolation and interpolation
 
