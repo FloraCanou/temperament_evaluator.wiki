@@ -31,8 +31,6 @@ Common infrastructure. Required by virtually all subsequent modules.
 
 Ratio in fraction notation. 
 
-### Parameters
-
 * `num`
     * The numerator. 
 * `den`
@@ -54,8 +52,6 @@ Ratio in fraction notation.
 
 Creates a ratio from a string.
 
-#### Parameters
-
 * `s`
     * String representation of the ratio. 
 
@@ -64,8 +60,6 @@ Creates a ratio from a string.
 `Ratio.from_tuple (t)`
 
 Creates a ratio from a list/tuple.
-
-#### Parameters
 
 * `t`
     * List/tuple representation of the ratio. 
@@ -88,8 +82,6 @@ Returns the number of full octaves the ratio has.
 
 Enter a ratio for the equave, returns the number of full equaves the ratio has. 
 
-#### Parameters
-
 * `eq`
     * The equave. 
 
@@ -104,8 +96,6 @@ Returns the octave-reduced ratio.
 `Ratio.eq_reduce (eq)`
 
 Enter a ratio for the equave, returns the equave-reduced ratio. 
-
-#### Parameters
 
 * `eq`
     * The equave. 
@@ -122,8 +112,6 @@ Returns the octave-complement ratio.
 
 Enter a ratio for the equave, returns the equave-complement ratio. 
 
-#### Parameters
-
 * `eq`
     * The equave. 
 
@@ -132,8 +120,6 @@ Enter a ratio for the equave, returns the equave-complement ratio.
 `class Subgroup (monzos, *, normalize = True, saturate = False)`
 
 Subgroup profile of just intonation. 
-
-### Parameters
 
 * `monzos`
     * The basis of the subgroup in monzo matrix (an array of column vectors). 
@@ -161,8 +147,6 @@ Subgroup profile of just intonation.
 
 Constructs a subgroup from a list of ratios. 
 
-#### Parameters
-
 * `ratios`
     * the list of ratios. 
 * `normalize` **(added since v1.22.0)**
@@ -178,8 +162,6 @@ Constructs a subgroup from a list of ratios.
 
 Returns a list of ratios in Ratio objects or floats. 
 
-#### Parameters
-
 * `evaluate`
     * If set to `True`, returns floats; otherwise returns Ratio objects. 
 
@@ -189,8 +171,6 @@ Returns a list of ratios in Ratio objects or floats.
 
 Returns the basis matrix with respect to another subgroup. 
 
-#### Parameters
-
 * `other`
     * The other subgroup. 
 
@@ -199,8 +179,6 @@ Returns the basis matrix with respect to another subgroup.
 `Subgroup.just_tuning_map (scalar = SCALAR.OCTAVE)`
 
 Returns the just tuning map. 
-
-#### Parameters
 
 * `scalar`
     * Scales the map. Default is `SCALAR.OCTAVE`, so the map is in octaves. 
@@ -227,11 +205,7 @@ Returns the smallest prime subgroup that contains this subgroup.
 
 `Subgroup.index (other = None)`
 
-Returns what fraction the subgroup is to another subgroup. Defaults to the minimal prime subgroup if not specified. 
-* **1**: it's a formally prime subgroup. 
-* **inf**: it's a degenerate subgroup. 
-
-#### Parameters
+Returns what fraction the subgroup is to another subgroup. Defaults to the minimal prime subgroup if not specified. **1**: it's a formally prime subgroup; **inf**: it's a degenerate subgroup. 
 
 * `other` **(added since v1.19.0)**
     * The other subgroup. 
@@ -241,8 +215,6 @@ Returns what fraction the subgroup is to another subgroup. Defaults to the minim
 `class Norm (wtype = None, wmode = 1, wstrength = 1, skew = 0, order = 2)`
 
 Parametric Tenney–Wilson norm profile for the tuning space. See [Parametric Tenney–Wilson norm](https://github.com/FloraCanou/temperament_evaluator/wiki/Parametric-Tenney%E2%80%93Wilson-norm) for how it works. 
-
-### Parameters
 
 * `wtype`
     * Presets for the weight. Overrides `wmode` and `wstrength`. Choose from `"tenney"`, `"equilateral"`, and `"wilson"`/`"benedetti"`. Default is empty. 
@@ -267,9 +239,7 @@ Parametric Tenney–Wilson norm profile for the tuning space. See [Parametric Te
 
 `val_transform (subgroup_vals, subgroup = None)`
 
-Returns the val-space transform of some vals in a subgroup. 
-
-#### Parameters
+Returns the val-space transform of some vals in a subgroup **inharmonically**. 
 
 * `subgroup_vals`
     * The subgroup-val matrix to be transformed. 
@@ -281,9 +251,7 @@ Returns the val-space transform of some vals in a subgroup.
 
 `interval_transform (subgroup_intervals, subgroup = None)`
 
-Returns the interval-space transform of some intervals in a subgroup. 
-
-#### Parameters
+Returns the interval-space transform of some intervals in a subgroup **inharmonically**. 
 
 * `subgroup_intervals`
     * The subgroup-interval matrix to be transformed. 
@@ -312,8 +280,6 @@ Normalizes a matrix to Hermite normal form, and optionally saturates it along a 
 
 Converts a monzo to a ratio, subgroup monzo supported.
 
-### Parameters
-
 * `subgroup_monzo`
     * The monzo to be converted. 
 * `subgroup`
@@ -324,8 +290,6 @@ Converts a monzo to a ratio, subgroup monzo supported.
 `ratio2monzo (ratio, subgroup = None)`
 
 Converts a ratio to a monzo, subgroup monzo supported.
-
-### Parameters
 
 * `ratio`
     * The ratio to be converted. 
@@ -338,12 +302,10 @@ Converts a ratio to a monzo, subgroup monzo supported.
 
 Converts an array of breeds in a subgroup to the corresponding array of breeds in the minimal prime subgroup. 
 
-### Parameters
-
 * `breeds`
-    * Mapping of the temperament. 
+    * The breed matrix to be converted
 * `subgroup`
-    * Subgroup of the temperament. 
+    * Subgroup for the breed matrix. 
 
 # te_optimizer
 
@@ -359,8 +321,6 @@ Requires `te_common`.
 `wrapper_main (breeds, target = None, norm = Norm (), inharmonic = False, constraint = None, destretch = None, show = True)`
 
 Returns and displays the optimal generator tuning map, tempered tuning map, and error map in cents for a temperament. 
-
-### Parameters
 
 * `breeds`
     * Mapping of the temperament. 
@@ -392,8 +352,6 @@ Requires `te_common`.
 
 Returns and displays the optimal generator tuning map, tempered tuning map, and error map in cents for a temperament. Also displays the corresponding projection maps. 
 
-#### Parameters
-
 * `breeds`
     * Mapping of the temperament. 
 * `target`
@@ -421,8 +379,6 @@ Requires `te_common`, `te_optimizer`, and optionally `te_symbolic`.
 
 Regular temperament profile. 
 
-### Parameters
-
 * `breeds`
     * Mapping of the temperament. 
 * `subgroup`
@@ -449,8 +405,6 @@ Regular temperament profile.
 
 Constructs a temperament from its comma space (kernel). 
 
-#### Parameters
-
 * `commas`
     * Subgroup of the commas to be tempered out. 
 * `target`
@@ -461,8 +415,6 @@ Constructs a temperament from its comma space (kernel).
 `Temperament.form (ftype = "none")`
 
 Returns the mapping renormalized to various forms. 
-
-#### Parameters
 
 * `ftype`
     * Choose from `"none"`, `"flip"`, `"shift"`, `"reduce"`, `"flip-reduce"`, and `"shift-reduce"`. Default is "none". 
@@ -478,8 +430,6 @@ Returns the mapping renormalized to various forms.
 `Temperament.tune (optimizer = "main", norm = Norm (), inharmonic = False, constraint = None, destretch = None, ftype = None)`
 
 Calls `wrapper_main`/`wrapper_symbolic` and shows the generator, tuning map, error map, tuning error, and tuning bias. 
-
-#### Parameters
 
 * `optimizer`
     * Selects the optimizer. Choose from `"main"` (default) and `"sym"`. 
@@ -502,8 +452,6 @@ Calls `wrapper_main`/`wrapper_symbolic` and shows the generator, tuning map, err
 
 Shows the complexity, error, and badness (simple and logflat). 
 
-#### Parameters
-
 * `ntype`
     * Averaging normalizer. Choose from `"breed"` (default), `"smith"`, `"sintel"` and `"none"`. 
 * `norm`
@@ -521,8 +469,6 @@ Shows the complexity, error, and badness (simple and logflat).
 
 Returns and displays the wedgie for the temperament. Similar to [breeds2wedgie](#breeds2wedgie) but supports transformation, useful for computational purposes. 
 
-#### Parameters
-
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `show`
@@ -534,8 +480,6 @@ Returns and displays the wedgie for the temperament. Similar to [breeds2wedgie](
 
 Returns and displays a comma basis for the temperament. 
 
-#### Parameters
-
 * `show`
     * Whether to display the result. Default is `True`. 
 
@@ -545,8 +489,6 @@ Returns and displays a comma basis for the temperament.
 
 Takes a mapping, returns the corresponding wedgie. Use [Temperament.wedgie](#Temperamentwedgie) if you need transformation. 
 
-### Parameters
-
 * breeds
     * Mapping of the temperament to be converted. 
 
@@ -555,8 +497,6 @@ Takes a mapping, returns the corresponding wedgie. Use [Temperament.wedgie](#Tem
 `wedgie2breeds (wedgie)
 
 Takes a wedgie, returns the corresponding mapping if decomposable, or None otherwise. Gene Ward Smith's algorithm.
-
-### Parameters
 
 * wedgie
     * Weddgie of the temperament to be converted. 
@@ -575,8 +515,6 @@ Requires `te_common`, `te_optimizer`, and `te_temperament_measures`.
 
 Checks if a breed is a generalized patent val (GPV) on a subgroup. 
 
-### Parameters
-
 * `breed`
     * The breed in question. 
 * `subgroup`
@@ -585,8 +523,6 @@ Checks if a breed is a generalized patent val (GPV) on a subgroup.
 ## is_pv
 
 Checks if a breed is a patent val (PV) on a subgroup. 
-
-### Parameters
 
 * `breed`
     * The breed in question. 
@@ -598,8 +534,6 @@ Checks if a breed is a patent val (PV) on a subgroup.
 `gpv_roll_recursive (breed, subgroup = None, n = 1)`
 
 Finds the *n*-th next GPV for a GPV. 
-
-### Parameters
 
 * `breed`
     * The breed that's supposedly a GPV. 
@@ -614,8 +548,6 @@ Finds the *n*-th next GPV for a GPV.
 
 Converts a breed to a wart notation. 
 
-### Parameters
-
 * `breed`
     * The breed to be converted. 
 * `subgroup`
@@ -626,8 +558,6 @@ Converts a breed to a wart notation.
 `warts2breed (warts, subgroup)`
 
 Converts a wart notation to a breed
-
-### Parameters
 
 * `warts`
     * The wart notation string. 
@@ -640,8 +570,6 @@ Converts a wart notation to a breed
 
 Constructs a temperament from equal temperaments. 
 
-### Parameters
-
 * `et_list`
     * The equal temperament list in wart notation. 
 * `subgroup`
@@ -652,8 +580,6 @@ Constructs a temperament from equal temperaments.
 `et_sequence (monzos = None, subgroup = None, ntype = "breed", norm = Norm (), inharmonic = False, cond = "error", pv = False, prog = True, threshold = 20, search_range = 1200)`
 
 Finds the optimal GPV sequence for a temperament from its comma list. 
-
-### Parameters
 
 * `monzos`
     * The commas in monzo matrix (an array of column vectors) to be tempered out. Default is empty, implying **JI**. 
@@ -683,7 +609,6 @@ Finds the optimal GPV sequence for a temperament from its comma list.
 
 Checks if a breed is monotonic with respect to a set of intervals. 
 
-### Parameters
 * `breed`
     * The breed in question. 
 * `monzos`
@@ -704,8 +629,6 @@ Requires `te_common` and `te_temperament_measures`.
 `class Temperament (breeds, subgroup = None, *, normalize = True, saturate = True)`
 
 Specialized regular temperament profile. 
-
-### Parameters
 
 * `breeds`
     * Mapping of the temperament. 
@@ -740,8 +663,6 @@ Shows the complexity spectrum of a temperament.
 `diamond_monzos_gen (limit, eq = None, excl = [], comp = True, sort = None)`
 
 Generates a monzo matrix for a tonality diamond. 
-
-### Parameters
 
 * `limit`
     * The limit of the tonality diamond. 
