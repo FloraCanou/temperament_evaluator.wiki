@@ -14,6 +14,8 @@ Common infrastructure. Required by virtually all subsequent modules.
     * 0
 * `AXIS.COL`
     * 1
+* `LIMIT.MAX_DIGITS`
+    * 24
 * `PRIME_LIST_LEN`
     * 24
 * `PRIME_LIST`
@@ -405,19 +407,19 @@ Returns and displays the optimal generator tuning map, tempered tuning map, and 
 ### Parameters
 
 * `breeds`
-    * Mapping of the temperament. 
+    * Subgroup (domain-to-kernel) mapping matrix. 
 * `target`
-    * Custom subgroup of the temperament. Default is prime limits. 
+    * Subgroup to be considered. Defaults to prime limits. 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
-    * If set to `True`, for subgroup temperaments, the subgroup basis will be treated as if they were primes. Default is `False`. 
+    * Whether, for subgroup temperaments, to treat the subgroup basis elements as if they were primes. 
 * `constraint`
-    * Subgroup to be contrained to pure. Default is empty. 
+    * Subgroup to be contrained to pure. Defaults to empty. 
 * `destretch`
-    * Ratio to be destretched to pure. Default is empty. 
+    * Ratio to be destretched to pure. Defaults to empty. 
 * `show`
-    * Whether to display the result. Default is `True`. 
+    * Whether to display the result. 
 
 # te_symbolic
 
@@ -437,74 +439,102 @@ Returns and displays the optimal generator tuning map, tempered tuning map, and 
 #### Parameters
 
 * `breeds`
-    * Mapping of the temperament. 
+    * Subgroup (domain-to-kernel) mapping matrix. 
 * `target`
-    * Custom subgroup of the temperament. Default is prime limits. 
+    * Subgroup to be considered. Defaults to prime limits. 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
-    * If set to `True`, for subgroup temperaments, the subgroup basis will be treated as if they were primes. Default is `False`. 
+    * Whether, for subgroup temperaments, to treat the subgroup basis elements as if they were primes. 
 * `constraint`
-    * Subgroup to be contrained to pure. Default is empty. 
+    * Subgroup to be contrained to pure. Defaults to empty. 
 * `destretch`
-    * Ratio to be destretched to pure. Default is empty. 
+    * Ratio to be destretched to pure. Defaults to empty. 
 * `show`
-    * Whether to display the result. Default is `True`. 
+    * Whether to display the result. 
 
 # te_temperament_measures
 
-Analyses tunings and computes temperament measures from the temperament mapping matrix. 
+Analyses tunings and computes temperament measures. 
 
 Requires `te_common`, `te_optimizer`, and optionally `te_symbolic`. 
 
 ## Temperament
 
-`class Temperament (breeds, subgroup = None, *, normalize = True, saturate = True)`
+`class Temperament (domain, kernel, *, normalize = True, saturate = True)` **(changed in v2.0.0)**
 
 Regular temperament profile. 
 
-### Parameters
-
-* `breeds`
-    * Mapping of the temperament. 
-* `subgroup`
-    * Custom subgroup of the temperament. 
+* `domain`
+    * Subgroup to be considered. 
+* `kernel`
+    * Subgroup to be tempered out. 
 * `normalize`
-    * Whether to normalize the mapping. Default is `True`. 
-    * Overrides `saturate`. **(changed in v1.21.0)**
+    * Whether to normalize the domain and kernel. 
+    * Overrides `saturate`. 
 * `saturate`
-    * Whether to saturate the mapping. Default is `True`. 
-    * Has no effects if `normalize` is `False`. **(changed in v1.21.0)**
+    * Whether to saturate the kernel with respect to the domain. 
+    * Has no effects if `normalize` is `False`. 
+
+### Properties
+
+* `Temperament.domain`
+    * Subgroup being considered. 
+* `Temperament.kernel`
+    * Subgroup being tempered out. 
+* `Temperament.mapping`
+    * Subgroup (domain-to-kernel) mapping matrix. 
+* `Temperament.comma_basis`
+    * Subgroup (kernel-to-domain) comma basis matrix. 
 
 ### Methods
 
+* [Temperament.from_mapping](#temperamentfrom_mapping)
+* [Temperament.from_comma_basis](#temperamentfrom_comma_basis)
 * [Temperament.from_comma_space](#temperamentfrom_comma_space)
 * [Temperament.form](#temperamentform)
 * [Temperament.tune](#temperamenttune)
-* [Temperament.temperament_measures](#temperamenttemperament_measures)
 * [Temperament.wedgie](#temperamentwedgie)
-* [Temperament.comma_basis](#temperamentcomma_basis)
+* [Temperament.temperament_measures](#temperamenttemperament_measures)
+
+### Temperament.from_mapping
+
+Constructs a temperament from subgroup (domain-to-kernel) mapping. 
+
+`Temperament.from_mapping (mapping, domain = None)` **(added since v2.0.0)**
+
+* `mapping`
+    * Subgroup (domain-to-kernel) mapping matrix. 
+* `domain`
+    * Subgroup to be considered. Defaults to prime limits. 
+
+### Temperament.from_comma_basis
+
+Constructs a temperament from subgroup (kernel-to-domain) comma basis. 
+
+`Temperament.from_comma_basis (comma_basis, domain = None)` **(added since v2.0.0)**
+
+* `comma_basis`
+    * Subgroup (kernel-to-domain) comma basis. 
+* `domain`
+    * Subgroup to be considered. Defaults to prime limits. 
 
 ### Temperament.from_comma_space
 
-`Temperament.from_comma_space (commas, target = None)` **(added since v1.17.0)**
+`Temperament.from_comma_space (commas, target = None)` **(deprecated since v2.0.0)**
 
-Constructs a temperament from its comma space (kernel). 
-
-#### Parameters
+Constructs a temperament from its comma space (kernel). Deprecated since v2.0.0. Construct the temperament directly. 
 
 * `commas`
-    * Subgroup of the commas to be tempered out. 
+    * Subgroup to be tempered out. 
 * `target`
-    * Subgroup of the temperament. Default is prime limits. 
+    * Subgroup to be considered. Defaults to prime limits. 
 
 ### Temperament.form
 
 `Temperament.form (ftype = "none")`
 
 Returns the mapping renormalized to various forms. 
-
-#### Parameters
 
 * `ftype`
     * Choose from `"none"`, `"flip"`, `"shift"`, `"reduce"`, `"flip-reduce"`, and `"shift-reduce"`. Default is "none". 
@@ -521,41 +551,20 @@ Returns the mapping renormalized to various forms.
 
 Calls `wrapper_main`/`wrapper_symbolic` and shows the generator, tuning map, error map, tuning error, and tuning bias. 
 
-#### Parameters
-
 * `optimizer`
     * Selects the optimizer. Choose from `"main"` (default) and `"sym"`. 
         * `"main"`: calls the main optimizer. 
-        * `"sym"`: calls the symbolic solver, if the conditions are met; otherwise calls the main optimizer. 
+        * `"sym"`: calls the symbolic solver if the conditions are met; otherwise calls the main optimizer. 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
-    * If set to `True`, for subgroup temperaments, the subgroup basis will be treated as if they were primes. Default is `False`. 
+    * Whether, for subgroup temperaments, to treat the subgroup basis elements as if they were primes. 
 * `constraint`
-    * Constrains this subgroup to pure. Default is empty. 
+    * Subgroup to be constrained to pure. Default is empty. 
 * `destretch`
-    * Destretches this ratio to pure. Default is empty. 
+    * Ratio to be destretched to pure. Default is empty. 
 * `ftype`
-    * Tunes the temperament in a renormalized form. See [#Temperament.form](#temperamentform). Default is empty. 
-
-### Temperament.temperament_measures
-
-`Temperament.temperament_measures (ntype = "breed", norm = Norm (), inharmonic = False, error_scale = SCALAR.CENT, badness_scale = SCALAR.OCTAVE)`
-
-Shows the complexity, error, and badness (simple and logflat). 
-
-#### Parameters
-
-* `ntype`
-    * Averaging normalizer. Choose from `"breed"` (default), `"smith"`, `"sintel"` and `"none"`. 
-* `norm`
-    * Norm profile for the tuning space. See [#Norm](#norm). 
-* `inharmonic`
-    * If set to `True`, for subgroup temperaments, the subgroup basis will be treated as if they were primes. Default is `False`. 
-* `error_scale`
-    * Scales the error. Default is `1200` (cents).
-* `badness_scale`
-    * Scales the badness. Default is `1` (octaves). 
+    * Renormalized form to tune the temperament in. See [#Temperament.form](#temperamentform). Default is empty. 
 
 ### Temperament.wedgie
 
@@ -563,23 +572,27 @@ Shows the complexity, error, and badness (simple and logflat).
 
 Returns and displays the wedgie for the temperament. Similar to [breeds2wedgie](#breeds2wedgie) but supports transformation, useful for computational purposes. 
 
-#### Parameters
-
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `show`
     * Whether to display the result. Default is `True`. 
 
-### Temperament.comma_basis 
+### Temperament.temperament_measures
 
-`Temperament.comma_basis (show = True)`
+`Temperament.temperament_measures (ntype = "breed", norm = Norm (), inharmonic = False, error_scale = SCALAR.CENT, badness_scale = SCALAR.OCTAVE)`
 
-Returns and displays a comma basis for the temperament. 
+Shows the complexity, error, and badness (simple and logflat). 
 
-#### Parameters
-
-* `show`
-    * Whether to display the result. Default is `True`. 
+* `ntype`
+    * Averaging normalizer. Choose from `"breed"` (default), `"smith"`, `"sintel"` and `"none"`. 
+* `norm`
+    * Norm profile for the tuning space. See [#Norm](#norm). 
+* `inharmonic`
+    * Whether, for subgroup temperaments, to treat the subgroup basis elements as if they were primes. 
+* `error_scale`
+    * Scales the error. Default is `1200` (cents).
+* `badness_scale`
+    * Scales the badness. Default is `1` (octaves). 
 
 ## breeds2wedgie
 
@@ -587,27 +600,23 @@ Returns and displays a comma basis for the temperament.
 
 Takes a mapping, returns the corresponding wedgie. Use [Temperament.wedgie](#Temperamentwedgie) if you need transformation. 
 
-### Parameters
-
-* breeds
+* `breeds`
     * Mapping of the temperament to be converted. 
 
 ## wedgie2breeds
 
 `wedgie2breeds (wedgie)
 
-Takes a wedgie, returns the corresponding mapping if decomposable, or None otherwise. Gene Ward Smith's algorithm.
+Takes a wedgie, returns the corresponding mapping if decomposable, or `None` otherwise. Gene Ward Smith's algorithm.
 
-### Parameters
-
-* wedgie
-    * Weddgie of the temperament to be converted. 
+* `wedgie`
+    * Wedgie of the temperament to be converted. 
 
 # te_equal
 
 Tools related to equal temperaments. Example usages: 
 * To construct higher-rank temperaments using equal temperaments. 
-* To find the GPVs from the comma list. 
+* To find the GPVs for a temperament. 
 
 Requires `te_common`, `te_optimizer`, and `te_temperament_measures`. 
 
