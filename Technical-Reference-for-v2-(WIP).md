@@ -404,8 +404,6 @@ Requires `te_common`.
 
 Returns and displays the optimal generator tuning map, tempered tuning map, and error map in cents for a temperament. 
 
-### Parameters
-
 * `breeds`
     * Subgroup (domain-to-kernel) mapping matrix. 
 * `target`
@@ -435,8 +433,6 @@ Requires `te_common`.
 `wrapper_sym (breeds, target = None, norm = Norm (), inharmonic = False, constraint = None, destretch = None, show = True, *, subgroup = None)`
 
 Returns and displays the optimal generator tuning map, tempered tuning map, and error map in cents for a temperament. Also displays the corresponding projection maps. 
-
-#### Parameters
 
 * `breeds`
     * Subgroup (domain-to-kernel) mapping matrix. 
@@ -605,7 +601,7 @@ Takes a mapping, returns the corresponding wedgie. Use [Temperament.wedgie](#Tem
 
 ## wedgie2breeds
 
-`wedgie2breeds (wedgie)
+`wedgie2breeds (wedgie)`
 
 Takes a wedgie, returns the corresponding mapping if decomposable, or `None` otherwise. Gene Ward Smith's algorithm.
 
@@ -622,76 +618,66 @@ Requires `te_common`, `te_optimizer`, and `te_temperament_measures`.
 
 ## is_gpv
 
-`is_gpv (breed, subgroup = None)`
+`is_gpv (subgroup_breed, subgroup = None)`
 
-Checks if a breed is a generalized patent val (GPV) on a subgroup. 
-
-### Parameters
+Checks if a subgroup breed is a generalized patent val (GPV) on its subgroup. 
 
 * `breed`
-    * The breed in question. 
+    * The subgroup breed in question. 
 * `subgroup`
-    * Subgroup for the breed. 
+    * The corresponding subgroup. 
 
 ## is_pv
 
-Checks if a breed is a patent val (PV) on a subgroup. 
+`is_gv (subgroup_breed, subgroup = None)`
 
-### Parameters
+Checks if a subgroup breed is a patent val (PV) on its subgroup. 
 
 * `breed`
-    * The breed in question. 
+    * The subgroup breed in question. 
 * `subgroup`
-    * Subgroup for the breed. 
+    * The corresponding subgroup. 
 
 ## gpv_roll_recursive
 
-`gpv_roll_recursive (breed, subgroup = None, n = 1)`
+`gpv_roll_recursive (subgroup_breed, subgroup = None, n = 1)`
 
 Finds the *n*-th next GPV for a GPV. 
 
-### Parameters
-
-* `breed`
-    * The breed that's supposedly a GPV. 
+* `subgroup_breed`
+    * The subgroup breed that's supposedly a GPV. 
 * `subgroup`
-    * Subgroup for the breed. 
+    * The corresponding subgroup. 
 * `n`
     * The offset in the set of all GPVs. Default is `1`. 
 
 ## breed2warts
 
-`breed2warts (breed, subgroup = None)`
+`breed2warts (subgroup_breed, subgroup = None)`
 
-Converts a breed to a wart notation. 
+Converts a subgroup breed to a wart notation. 
 
-### Parameters
-
-* `breed`
-    * The breed to be converted. 
+* `subgroup_breed`
+    * The subgroup breed to be converted. 
 * `subgroup`
-    * Subgroup for the breed. 
+    * The corresponding subgroup. 
 
 ## warts2breed
 
 `warts2breed (warts, subgroup)`
 
-Converts a wart notation to a breed
-
-### Parameters
+Converts a wart notation to a subgroup breed. 
 
 * `warts`
     * The wart notation string. 
 * `subgroup`
-    * Subgroup for the wart notation. 
+    * The corresponding subgroup. 
 
 ## et_construct
 
 `et_construct (et_list, subgroup)`
 
 Constructs a temperament from equal temperaments. 
-
-### Parameters
 
 * `et_list`
     * The equal temperament list in wart notation. 
@@ -700,33 +686,28 @@ Constructs a temperament from equal temperaments.
 
 ## et_sequence
 
-`et_sequence (monzos = None, subgroup = None, ntype = "breed", norm = Norm (), inharmonic = False, cond = "error", pv = False, prog = True, threshold = 20, search_range = 1200)`
+`et_sequence (temp, ntype = "breed", norm = Norm (), inharmonic = False, cond = "error", pv = False, prog = True, threshold = 20, search_range = 1200)` **(chanaged in v2.0.0)**
 
-Finds the optimal GPV sequence for a temperament from its comma list. 
+Finds the optimal GPV sequence for a temperament. 
 
-### Parameters
-
-* `monzos`
-    * The commas in monzo matrix (an array of column vectors) to be tempered out. Default is empty, implying **JI**. 
-* `subgroup`
-    * Custom subgroup of the val. Default is prime limits. 
-    * \* At least one of the above must be specified, for the script to know the dimensionality. 
+* `temp`
+    * The temperament. 
 * `ntype`
     * Averaging normalizer. See [#Temperament.temperament_measures](#temperamenttemperament_measures). 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
-    * If set to `True`, for subgroup temperaments, the subgroup basis will be treated as if they were primes. Default is `False`. 
+    * Whether, for subgroup temperaments, to treat the subgroup basis elements as if they were primes. 
 * `cond`
     * Condition on which the sequence is generated. Choose from `"error"`, `"badness"`/`"simple badness"`, `"logflat badness"`, or `"none"`. Default is `"error"`. 
 * `pv`
-    * If set to `True`, only patent vals will be considered. Default is `False`. 
+    * Whether to only consider patent vals. 
 * `prog`
-    * If set to `True`, threshold will be updated on iteration. Default is `True`. 
+    * Whether to update the threshold on iteration. 
 * `threshold`
-    * Temperaments failing this will not be shown. Default is `20`. 
+    * Temperaments failing this will not be shown. 
 * `search_range`
-    * Specifies the upper bound where to stop searching. Default is `1200`. 
+    * Specifies the upper bound where to stop searching. 
 
 ## is_monotonic
 
@@ -740,59 +721,31 @@ Checks if a breed is monotonic with respect to a set of intervals.
 * `monzos`
     * The monzo matrix (an array of column vectors) representing the intervals. 
 * `show`
-    * Displays the number of steps the intervals are mapped to. Default is `False`. 
+    * Whether to display the number of steps each interval is mapped to. 
 
 # te_lattice
 
-Not fully functional yet. Currently able to find the complexity spectrum from the temperament map. 
-
-Support for subgroup temperaments is limited. 
+Not fully functional yet. Currently able to find the complexity spectrum. Support for subgroup temperaments is limited. 
 
 Requires `te_common` and `te_temperament_measures`. 
 
-## TemperamentLattice
+## TemperamentLattice.temperamental_norm
 
-`class Temperament (breeds, subgroup = None, *, normalize = True, saturate = True)`
+`temperamental_norm (temp, monzo, norm = Norm (), oe = False, show = True)` **(changed in v2.0.0)**
 
-Specialized regular temperament profile. 
+Returns the temperamental norm of an interval. 
 
-### Parameters
+## TemperamentLattice.temperamental_complexity_spectrum
 
-* `breeds`
-    * Mapping of the temperament. 
-* `subgroup`
-    * Custom subgroup of the temperament. 
-* `normalize`
-    * Whether to normalize the mapping. Default is `True`. 
-    * Overrides `saturate`. **(changed in v1.21.0)**
-* `saturate`
-    * Whether to saturate the mapping. Default is `True`. 
-    * Has no effects if `normalize` is `False`. **(changed in v1.21.0)**
+`temperamental_complexity_spectrum (temp, monzos, norm = Norm (), oe = True)` **(changed in v2.0.0)**
 
-### Methods
-
-* [TemperamentLattice.temperamental_norm](#temperamentlatticetemperamental_norm)
-* [TemperamentLattice.temperamental_complexity_spectrum](#temperamentlatticetemperamental_complexity_spectrum)
-
-### TemperamentLattice.temperamental_norm
-
-`temperamental_norm (monzo, norm = Norm (), oe = False, show = True)`
-
-Shows the temperamental complexity of an interval
-
-### TemperamentLattice.temperamental_complexity_spectrum
-
-`temperamental_complexity_spectrum (monzos, norm = Norm (), oe = True)`
-
-Shows the complexity spectrum of a temperament. 
+Returns the complexity spectrum of a temperament. 
 
 ## diamond_monzos_gen
 
 `diamond_monzos_gen (limit, eq = None, excl = [], comp = True, sort = None)`
 
 Generates a monzo matrix for a tonality diamond. 
-
-### Parameters
 
 * `limit`
     * The limit of the tonality diamond. 
@@ -801,6 +754,6 @@ Generates a monzo matrix for a tonality diamond.
 * `excl`
     * A list of harmonics to be excluded. Default is an empty list. 
 * `comp`
-    * If set to `True`, equave complements will be included. Default is `True`. 
+    * Whether to include equave complements. 
 * `sort`
     * Only `"size"` for now, which sorts the result by interval size. Default is empty. 
