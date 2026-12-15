@@ -142,11 +142,9 @@ Subgroup profile of just intonation.
 * [Subgroup.from_ratios](#subgroupfrom_ratios)
 * [Subgroup.to_ratios](#subgroupto_ratios)
 * [Subgroup.cokernel_basis](#subgroupcokernel_basis)
-* [Subgroup.cokernel](#subgroupcokernel)
 * [Subgroup.just_tuning_map](#subgroupjust_tuning_map)
 * [Subgroup.is_prime](#subgroupis_prime)
 * [Subgroup.is_power](#subgroupis_power)
-* [Subgroup.is_prime_power](#subgroupis_prime_power)
 * [Subgroup.minimal_prime_subgroup](#subgroupminimal_prime_subgroup)
 * [Subgroup.reconstruct](#subgroupreconstruct)
 * [Subgroup.represent](#subgrouprepresent)
@@ -182,13 +180,9 @@ Returns a list of ratios in Ratio objects or floats.
 
 `Subgroup.cokernel_basis ()` **(added since v2.0.0)**
 
-Returns a basis matrix for the cokernel. Note that trailing zeros in the basis matrix has an effect here. Alias: `Subgroup.cokernel`. 
-
-### Subgroup.cokernel
-
 `Subgroup.cokernel ()` **(added since v2.0.0)**
 
-Alias of [Subgroup.cokernel_basis](#subgroupcokernel_basis). 
+Returns a basis matrix for the cokernel. Note that trailing zeros in the basis matrix has an effect here. Alias: [Subgroup.cokernel](#subgroupcokernel). 
 
 ### Subgroup.just_tuning_map
 
@@ -209,13 +203,9 @@ Returns whether the subgroup has a basis of only primes.
 
 `Subgroup.is_power ()` **(renamed in v2.0.0, from Subgroup.is_prime_power)**
 
-Returns whether the subgroup has a basis of only primes and/or their powers. 
-
-### Subgroup.is_prime_power
-
 `Subgroup.is_prime_power ()` **(deprecated since v2.0.0)**
 
-Alias of [Subgroup.is_power](#subgroupis_power). Deprecated since v2.0.0. 
+Returns whether the subgroup has a basis of only primes and/or their powers. 
 
 ### Subgroup.minimal_prime_subgroup
 
@@ -254,7 +244,7 @@ Restricts a breed matrix to the subgroup. Vector/matrix in vector/matrix out, bu
 
 `Subgroup.basis_matrix_to (other)` **(deprecated since v2.0.0)**
 
-Returns the basis matrix with respect to another subgroup. Displaced by `relative_basis_matrix` since v2.0.0. 
+Returns the basis matrix with respect to another subgroup. Displaced by [relative_basis_matrix](#relative_basis_matrix) since v2.0.0. 
 
 * `other`
     * The other subgroup. 
@@ -263,7 +253,7 @@ Returns the basis matrix with respect to another subgroup. Displaced by `relativ
 
 `Subgroup.index (other = None)` **(deprecated since v2.0.0)**
 
-Returns what fraction the subgroup is to another subgroup. Defaults to the minimal prime subgroup if not specified. Displaced by relative_index since v2.0.0. 
+Returns what fraction the subgroup is to another subgroup. Defaults to the minimal prime subgroup if not specified. Displaced by [relative_index](#relative_index) since v2.0.0. 
 
 * `other` **(added since v1.19.0)**
     * The other subgroup. 
@@ -457,7 +447,7 @@ Requires `te_common`, `te_optimizer`, and optionally `te_symbolic`.
 
 ## Temperament
 
-`class Temperament (domain, kernel, *, normalize = True, saturate = True)` **(changed in v2.0.0)**
+`class Temperament (domain, kernel, *, normalize = True, saturate = True)` **(breaking change in v2.0.0)**
 
 Regular temperament profile. 
 
@@ -544,6 +534,14 @@ Returns the mapping renormalized to various forms.
 ### Temperament.tune
 
 `Temperament.tune (optimizer = "main", norm = Norm (), inharmonic = False, constraint = None, destretch = None, ftype = None)`
+
+`Temperament.optimize (…)` **(deprecated since v2.0.0)**
+
+`Temperament.optimise (…)` **(deprecated since v2.0.0)**
+
+`Temperament.analyse (…)` **(deprecated since v2.0.0)**
+
+`Temperament.analyze (…)` **(deprecated since v2.0.0)**
 
 Calls `wrapper_main`/`wrapper_symbolic` and shows the generator, tuning map, error map, tuning error, and tuning bias. 
 
@@ -686,12 +684,12 @@ Constructs a temperament from equal temperaments.
 
 ## et_sequence
 
-`et_sequence (temp, ntype = "breed", norm = Norm (), inharmonic = False, cond = "error", pv = False, prog = True, threshold = 20, search_range = 1200)` **(chanaged in v2.0.0)**
+`et_sequence (temp, ntype = "breed", norm = Norm (), inharmonic = False, cond = "error", pv = False, prog = True, threshold = 20, search_range = 1200)` **(breaking change in v2.0.0)**
 
 Finds the optimal GPV sequence for a temperament. 
 
 * `temp`
-    * The temperament. 
+    * The temperament in question. 
 * `ntype`
     * Averaging normalizer. See [#Temperament.temperament_measures](#temperamenttemperament_measures). 
 * `norm`
@@ -705,7 +703,7 @@ Finds the optimal GPV sequence for a temperament.
 * `prog`
     * Whether to update the threshold on iteration. 
 * `threshold`
-    * Temperaments failing this will not be shown. 
+    * Temperaments whose metric fails to reach this value will not be shown. 
 * `search_range`
     * Specifies the upper bound where to stop searching. 
 
@@ -729,15 +727,15 @@ Not fully functional yet. Currently able to find the complexity spectrum. Suppor
 
 Requires `te_common` and `te_temperament_measures`. 
 
-## TemperamentLattice.temperamental_norm
+## temperamental_norm
 
-`temperamental_norm (temp, monzo, norm = Norm (), oe = False, show = True)` **(changed in v2.0.0)**
+`temperamental_norm (temp, monzo, norm = Norm (), oe = False, show = True)` **(breaking change in v2.0.0)**
 
 Returns the temperamental norm of an interval. 
 
-## TemperamentLattice.temperamental_complexity_spectrum
+## temperamental_complexity_spectrum
 
-`temperamental_complexity_spectrum (temp, monzos, norm = Norm (), oe = True)` **(changed in v2.0.0)**
+`temperamental_complexity_spectrum (temp, monzos, norm = Norm (), oe = True)` **(breaking change in v2.0.0)**
 
 Returns the complexity spectrum of a temperament. 
 
