@@ -554,7 +554,7 @@ Takes a mapping, returns the corresponding wedgie. Use [Temperament.wedgie](#Tem
 
 ## wedgie2breeds
 
-`wedgie2breeds (wedgie)
+`wedgie2breeds (wedgie)`
 
 Takes a wedgie, returns the corresponding mapping if decomposable, or `None` otherwise. Gene Ward Smith's algorithm.
 
@@ -717,13 +717,13 @@ Specialized regular temperament profile.
 
 ### TemperamentLattice.temperamental_norm
 
-`temperamental_norm (monzo, norm = Norm (), oe = False, show = True)`
+`TemperamentLattice.temperamental_norm (monzo, norm = Norm (), oe = False, show = True)`
 
 Shows the temperamental norm of an interval. 
 
 ### TemperamentLattice.temperamental_complexity_spectrum
 
-`temperamental_complexity_spectrum (monzos, norm = Norm (), oe = True)`
+`TemperamentLattice.temperamental_complexity_spectrum (monzos, norm = Norm (), oe = True)`
 
 Shows the complexity spectrum of a temperament. 
 
