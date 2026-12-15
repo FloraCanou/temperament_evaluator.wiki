@@ -243,6 +243,17 @@ Parametric Tenney–Wilson norm profile for the tuning space. See [Parametric Te
 > [!NOTE]
 > Skew only works with Euclidean norms as of now.
 
+### Properties
+
+* `Norm.wmode`
+    * Mode of the weight.
+* `Norm.wstrength`
+    * Strength of the weight.
+* `Norm.skew`
+    * Skew, Mike Battaglia's k.
+* `Norm.order`
+    * Order.
+
 ### Methods
 
 * [Norm.val_transform](#normval_transform)
@@ -419,6 +430,13 @@ Regular temperament profile.
 * `saturate`
     * Whether to saturate the mapping. 
     * Has no effects if `normalize` is `False`. **(changed in v1.21.0)**
+
+### Properties
+
+* `mapping`
+    * Subgroup (domain-to-kernel) mapping matrix.
+* `subgroup`
+    * Subgroup being considered. 
 
 ### Methods
 
@@ -624,9 +642,11 @@ Constructs a temperament from equal temperaments.
 Finds the optimal GPV sequence for a temperament from its comma list. 
 
 * `monzos`
-    * The commas in monzo matrix (an array of column vectors) to be tempered out. Default is empty, implying **JI**. 
+    * The commas in monzo matrix (an array of column vectors) to be tempered out. 
+    * Default means **JI**. 
 * `subgroup`
-    * Custom subgroup of the val. Default is prime limits. 
+    * Subgroup to be considered. 
+    * Default means prime limits. 
     * \* At least one of the above must be specified, for the script to know the dimensionality. 
 * `ntype`
     * Averaging normalizer. See [#Temperament.temperament_measures](#temperamenttemperament_measures). 
