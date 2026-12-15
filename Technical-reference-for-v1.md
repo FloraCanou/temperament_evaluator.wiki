@@ -538,7 +538,7 @@ Returns and displays the wedgie for the temperament. Similar to [breeds2wedgie](
 
 `Temperament.comma_basis (show = True)`
 
-Returns and displays a comma basis for the temperament. 
+Returns and displays a subgroup (kernel-to-domain) comma basis for the temperament. 
 
 * `show`
     * Whether to display the result. 
@@ -702,6 +702,13 @@ Specialized regular temperament profile.
 * `saturate`
     * Whether to saturate the mapping. 
     * Has no effects if `normalize` is `False`. **(changed in v1.21.0)**
+
+### Properties
+
+* `mapping`
+    * Subgroup (domain-to-kernel) mapping matrix.
+* `subgroup`
+    * Subgroup being considered. 
 
 ### Methods
 
