@@ -126,10 +126,10 @@ Subgroup profile of just intonation.
 * `monzos`
     * The basis of the subgroup in monzo matrix (an array of column vectors). 
 * `normalize`
-    * Whether to normalize the mapping. Default is `True`. 
+    * Whether to normalize the mapping. 
     * Overrides `saturate`. **(changed in v1.21.0)**
 * `saturate`
-    * Whether to saturate the mapping. Default is `False`. 
+    * Whether to saturate the mapping. 
     * Has no effects if `normalize` is `False`. **(changed in v1.21.0)**
 
 ### Properties
@@ -161,10 +161,10 @@ Constructs a subgroup from a list of ratios.
 * `ratios`
     * the list of ratios. 
 * `normalize` **(added since v1.22.0)**
-    * Whether to normalize the mapping. Default is `True`. 
+    * Whether to normalize the mapping. 
     * Overrides `saturate`. 
 * `saturate` **(added since v1.22.0)**
-    * Whether to saturate the mapping. Default is `False`. 
+    * Whether to saturate the mapping. 
     * Has no effects if `normalize` is `False`. 
 
 ### Subgroup.to_ratios
@@ -191,7 +191,8 @@ Returns a basis matrix for the cokernel. Note that trailing zeros in the basis m
 Returns the just tuning map. 
 
 * `scalar`
-    * Scales the map. Default is `SCALAR.OCTAVE`, so the map is in octaves. 
+    * Scales the map. 
+    * Default is `SCALAR.OCTAVE`, so the map is in octaves. 
 
 ### Subgroup.is_prime
 
@@ -265,18 +266,34 @@ Returns what fraction the subgroup is to another subgroup. Defaults to the minim
 Parametric Tenney–Wilson norm profile for the tuning space. See [Parametric Tenney–Wilson norm](https://github.com/FloraCanou/temperament_evaluator/wiki/Parametric-Tenney%E2%80%93Wilson-norm) for how it works. 
 
 * `wtype`
-    * Presets for the weight. Overrides `wmode` and `wstrength`. Choose from `"tenney"`, `"equilateral"`, and `"wilson"`/`"benedetti"`. Default is empty. 
+    * Presets for the weight. Choose from `"tenney"`, `"equilateral"`, and `"wilson"`/`"benedetti"`. 
+    * Overrides `wmode` and `wstrength`. 
 * `wmode`
-    * Mode of the weight. Default is `1`. 
+    * Mode of the weight. 
+    * Has no effects if `wtype` is set. 
 * `wstrength`
-    * Strength of the weight. Default is `1`. 
+    * Strength of the weight. 
+    * Has no effects if `wtype` is set. 
 * `skew`
-    * Skew, Mike Battaglia's *k*. Default is `0`, meaning no skew. For **Weil**, use `1`. 
+    * Skew, Mike Battaglia's *k*. 
+    * Default means no skew. For **Weil**, set this to `1`. 
 * `order`
-    * Order. Default is `2`, meaning **Euclidean**. For **XOP tuning**, use `np.inf`. 
+    * Order. 
+    * Default means Euclidean. For **XOP tuning**, set this to `np.inf`. 
 
 > [!NOTE]
 > Skew only works with Euclidean norms as of now.
+
+### Properties
+
+* `Norm.wmode`
+    * Mode of the weight. 
+* `Norm.wstrength`
+    * Strength of the weight. 
+* `Norm.skew`
+    * Skew, Mike Battaglia's *k*. 
+* `Norm.order`
+    * Order.
 
 ### Methods
 
@@ -293,7 +310,7 @@ Returns the val-space transform of some vals in a subgroup **inharmonically**.
     * The subgroup-val matrix to be transformed. 
 * `subgroup`
     * Subgroup for the subgroup-val matrix. 
-    * Defaults to prime limits. **(changed in v1.22.0)**
+    * Default means prime limits. **(changed in v1.22.0)**
 
 ### Norm.interval_transform
 
@@ -305,7 +322,7 @@ Returns the interval-space transform of some intervals in a subgroup **inharmoni
     * The subgroup-interval matrix to be transformed. 
 * `subgroup`
     * Subgroup for the subgroup-interval matrix. 
-    * Defaults to prime limits. **(changed in v1.22.0)**
+    * Default means prime limits. **(changed in v1.22.0)**
 
 ## relative_basis_matrix
 
@@ -377,7 +394,18 @@ Converts an array of breeds in a subgroup to the corresponding array of breeds i
 * `subgroup_breeds`
     * The subgroup-breed matrix to be converted. 
 * `subgroup`
-    * Subgroup for the subgroup-breed matrix. 
+    * The corresponding subgroup. 
+
+## show_monzo_list
+
+`show_monzo_list (monzos, *, subgroup = None)`
+
+Takes an array of monzos and show them in a readable manner. 
+
+* `monzos`
+    * The monzo matrix to be displayed. 
+* `subgroup` **(deprecated since v2.0.0)**
+    * Has no effect. 
 
 # te_optimizer
 
@@ -397,15 +425,18 @@ Returns and displays the optimal generator tuning map, tempered tuning map, and 
 * `breeds`
     * Subgroup (domain-to-kernel) mapping matrix. 
 * `target`
-    * Subgroup to be considered. Defaults to prime limits. 
+    * Subgroup to be considered. 
+    * Default means prime limits. 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
     * Whether, for subgroup temperaments, to treat the subgroup basis elements as if they were primes. 
 * `constraint`
-    * Subgroup to be contrained to pure. Defaults to empty. 
+    * Subgroup to be contrained to pure. 
+    * Default means no constraint. 
 * `destretch`
-    * Ratio to be destretched to pure. Defaults to empty. 
+    * Ratio to be destretched to pure. 
+    * Default means no destretch. 
 * `show`
     * Whether to display the result. 
 
@@ -427,15 +458,18 @@ Returns and displays the optimal generator tuning map, tempered tuning map, and 
 * `breeds`
     * Subgroup (domain-to-kernel) mapping matrix. 
 * `target`
-    * Subgroup to be considered. Defaults to prime limits. 
+    * Subgroup to be considered. 
+    * Default means prime limits. 
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `inharmonic`
     * Whether, for subgroup temperaments, to treat the subgroup basis elements as if they were primes. 
 * `constraint`
-    * Subgroup to be contrained to pure. Defaults to empty. 
+    * Subgroup to be contrained to pure. 
+    * Default means no constraint. 
 * `destretch`
-    * Ratio to be destretched to pure. Defaults to empty. 
+    * Ratio to be destretched to pure. 
+    * Default means no destretch. 
 * `show`
     * Whether to display the result. 
 
@@ -492,7 +526,8 @@ Constructs a temperament from subgroup (domain-to-kernel) mapping.
 * `mapping`
     * Subgroup (domain-to-kernel) mapping matrix. 
 * `domain`
-    * Subgroup to be considered. Defaults to prime limits. 
+    * Subgroup to be considered. 
+    * Default means prime limits. 
 
 ### Temperament.from_comma_basis
 
@@ -503,7 +538,8 @@ Constructs a temperament from subgroup (kernel-to-domain) comma basis.
 * `comma_basis`
     * Subgroup (kernel-to-domain) comma basis. 
 * `domain`
-    * Subgroup to be considered. Defaults to prime limits. 
+    * Subgroup to be considered. 
+    * Default means prime limits. 
 
 ### Temperament.from_comma_space
 
@@ -514,7 +550,8 @@ Constructs a temperament from its comma space (kernel). Deprecated since v2.0.0.
 * `commas`
     * Subgroup to be tempered out. 
 * `target`
-    * Subgroup to be considered. Defaults to prime limits. 
+    * Subgroup to be considered. 
+    * Default means prime limits. 
 
 ### Temperament.form
 
@@ -523,7 +560,7 @@ Constructs a temperament from its comma space (kernel). Deprecated since v2.0.0.
 Returns the mapping renormalized to various forms. 
 
 * `ftype`
-    * Choose from `"none"`, `"flip"`, `"shift"`, `"reduce"`, `"flip-reduce"`, and `"shift-reduce"`. Default is "none". 
+    * Choose from `"none"`, `"flip"`, `"shift"`, `"reduce"`, `"flip-reduce"`, and `"shift-reduce"`. 
         * `"none"`: does nothing. A message will still be displayed. 
         * `"flip"`: flips negative generators. 
         * `"shift"`: shifts negative generators, but flips negative generators if they're (*c* - *p*)-sheared, where *c* is the cot and *p* is the ploid. 
@@ -554,11 +591,14 @@ Calls `wrapper_main`/`wrapper_symbolic` and shows the generator, tuning map, err
 * `inharmonic`
     * Whether, for subgroup temperaments, to treat the subgroup basis elements as if they were primes. 
 * `constraint`
-    * Subgroup to be constrained to pure. Default is empty. 
+    * Subgroup to be constrained to pure. 
+    * Default means no contraint. 
 * `destretch`
-    * Ratio to be destretched to pure. Default is empty. 
+    * Ratio to be destretched to pure. 
+    * Default means no destretch. 
 * `ftype`
-    * Renormalized form to tune the temperament in. See [#Temperament.form](#temperamentform). Default is empty. 
+    * Renormalized form to tune the temperament in. See [#Temperament.form](#temperamentform). 
+    * Default means canonical form. 
 
 ### Temperament.wedgie
 
@@ -569,7 +609,7 @@ Returns and displays the wedgie for the temperament. Similar to [breeds2wedgie](
 * `norm`
     * Norm profile for the tuning space. See [#Norm](#norm). 
 * `show`
-    * Whether to display the result. Default is `True`. 
+    * Whether to display the result. 
 
 ### Temperament.temperament_measures
 
@@ -584,9 +624,9 @@ Shows the complexity, error, and badness (simple and logflat).
 * `inharmonic`
     * Whether, for subgroup temperaments, to treat the subgroup basis elements as if they were primes. 
 * `error_scale`
-    * Scales the error. Default is `1200` (cents).
+    * Scales the error. 
 * `badness_scale`
-    * Scales the badness. Default is `1` (octaves). 
+    * Scales the badness. 
 
 ## breeds2wedgie
 
@@ -647,7 +687,7 @@ Finds the *n*-th next GPV for a GPV.
 * `subgroup`
     * The corresponding subgroup. 
 * `n`
-    * The offset in the set of all GPVs. Default is `1`. 
+    * The offset in the set of all GPVs. 
 
 ## breed2warts
 
@@ -697,7 +737,7 @@ Finds the optimal GPV sequence for a temperament.
 * `inharmonic`
     * Whether, for subgroup temperaments, to treat the subgroup basis elements as if they were primes. 
 * `cond`
-    * Condition on which the sequence is generated. Choose from `"error"`, `"badness"`/`"simple badness"`, `"logflat badness"`, or `"none"`. Default is `"error"`. 
+    * Condition on which the sequence is generated. Choose from `"error"`, `"badness"`/`"simple badness"`, `"logflat badness"`, or `"none"`. 
 * `pv`
     * Whether to only consider patent vals. 
 * `prog`
@@ -713,7 +753,6 @@ Finds the optimal GPV sequence for a temperament.
 
 Checks if a breed is monotonic with respect to a set of intervals. 
 
-### Parameters
 * `breed`
     * The breed in question. 
 * `monzos`
@@ -748,10 +787,10 @@ Generates a monzo matrix for a tonality diamond.
 * `limit`
     * The limit of the tonality diamond. 
 * `eq`
-    * The equave. Default is empty. 
+    * The equave. 
 * `excl`
-    * A list of harmonics to be excluded. Default is an empty list. 
+    * A list of harmonics to be excluded. 
 * `comp`
     * Whether to include equave complements. 
 * `sort`
-    * Only `"size"` for now, which sorts the result by interval size. Default is empty. 
+    * Only `"size"` for now, which sorts the result by interval size. 
