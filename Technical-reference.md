@@ -182,7 +182,7 @@ Returns a list of ratios in Ratio objects or floats.
 
 `Subgroup.cokernel ()` **(added since v2.0.0)**
 
-Returns a basis matrix for the cokernel. Note that trailing zeros in the basis matrix has an effect here. Alias: [Subgroup.cokernel](#subgroupcokernel). 
+Returns a basis matrix for the cokernel. Note that trailing zeros in the basis matrix has an effect here. 
 
 ### Subgroup.just_tuning_map
 
@@ -254,10 +254,11 @@ Returns the basis matrix with respect to another subgroup. Displaced by [relativ
 
 `Subgroup.index (other = None)` **(deprecated since v2.0.0)**
 
-Returns what fraction the subgroup is to another subgroup. Defaults to the minimal prime subgroup if not specified. Displaced by [relative_index](#relative_index) since v2.0.0. 
+Returns what fraction the subgroup is to another subgroup. Displaced by [relative_index](#relative_index) since v2.0.0. 
 
 * `other` **(added since v1.19.0)**
     * The other subgroup. 
+    * Defaults to the minimal prime subgroup. 
 
 ## Norm
 
